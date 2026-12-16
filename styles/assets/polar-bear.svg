@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240">
+<title>Polar bear skiing</title>
+<ellipse cx="99" cy="226" rx="91" ry="7" fill="rgba(58,42,30,.3)"/>
+<g fill="#F4F0EA" stroke="#3A2A1E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#D48D84" d="M34 207Q103 209 169 204Q182 203 188 196C194 191 199 197 194 204Q188 214 169 215L42 217Q32 217 34 207Z"/>
+<path fill="#E9A9A0" d="M7 220Q76 221 149 218C165 217 171 215 178 209C185 203 190 210 184 217Q176 228 151 229L20 230Q8 230 7 220Z"/>
+<path fill="#DDD2C6" d="M93 155Q143 143 138 186C137 192 152 186 154 201Q155 207 147 207L114 208Q106 207 107 196L105 183Z"/>
+<path d="M113 109Q129 124 153 113C172 100 183 125 167 136Q139 156 115 144Z"/>
+<path fill="none" d="M166 103L185 195M177 187L191 184"/>
+<path fill="#3A2A1E" d="M163 104l4 20 5-1-4-20Z"/>
+<path d="M152 115C158 106 175 105 177 118S167 137 157 132Q149 130 151 124Q152 120 159 120"/>
+<path d="M78 91C63 117 36 142 42 173Q44 188 58 195L57 211Q56 220 66 220H99Q111 220 107 210Q104 202 91 201L93 192C135 193 151 154 124 102Z"/>
+<path fill="#DDD2C6" stroke="none" d="M58 123Q24 183 84 188L81 203Q77 215 99 218H65Q57 218 59 208L60 194Q29 175 58 123Z"/>
+<path fill="none" d="M93 192l-9-1M92 218q-1-5 2-7M100 218q-1-4 1-5M145 206l1-5"/>
+<path fill="#E9A9A0" d="M80 98C51 104 46 71 14 88L20 110C44 96 48 127 78 119Z"/>
+<path d="M27 84Q27 94 34 106L44 109Q39 96 39 85ZM51 91L56 116L67 120L63 97Z" stroke-width="1.8"/>
+<path fill="none" d="M14 89l-9 3M16 95L6 99M18 101l-10 5M19 108l-8 5"/>
+<path d="M72 62C52 51 64 24 84 35Q104 16 135 26C148 7 171 26 159 44Q166 54 166 65C192 76 173 105 138 107Q76 116 72 62Z"/>
+<path fill="#DDD2C6" stroke="none" d="M74 60C63 53 68 37 80 42ZM142 29Q154 16 156 38ZM74 61Q86 104 159 101Q85 123 74 61Z"/>
+<path fill="none" d="M84 35q-5 5-7 11M135 26q9 3 15 9M107 22l-4-6M111 22l3-7"/>
+<ellipse cx="106" cy="75" rx="11" ry="6.5" fill="#E9A9A0" stroke="none" transform="rotate(9 106 75)"/>
+<ellipse cx="158" cy="72" rx="6" ry="4" fill="#E9A9A0" stroke="none"/>
+<g fill="#3A2A1E" stroke="none">
+<ellipse cx="117" cy="60" rx="4.1" ry="5.5"/>
+<ellipse cx="151" cy="57" rx="3.6" ry="5"/>
+<path d="M137 70C137 64 155 63 155 69S146 82 137 70Z"/>
+</g>
+<g stroke="none"><circle cx="118" cy="58" r="1.35"/><circle cx="152" cy="55" r="1.2"/></g>
+<path fill="none" d="M146 74Q146 87 133 83Q129 82 128 79M145 80q5 5 10 0M110 48l5-2M148 44l4 1" stroke-width="2.2"/>
+<path fill="#E9A9A0" d="M71 84Q97 106 136 99C145 98 146 116 137 119Q97 131 63 102Q57 96 65 86Q68 82 71 84Z"/>
+<path stroke-width="1.8" d="M80 91Q73 99 74 110L85 116Q85 104 92 96ZM105 99Q100 111 102 121L115 122Q113 112 117 100ZM128 100Q132 110 129 121L137 119Q142 110 136 99Z"/>
+<path fill="#DDD2C6" stroke="none" d="M65 131C25 164 87 187 105 140Z"/>
+<path fill="none" d="M60 133L19 213M15 202L30 210"/><path fill="#3A2A1E" d="M64 115l-7 14 5 2 7-14Z"/><path d="M99 126Q96 145 75 151C60 156 47 144 51 132Q54 120 66 123Q74 124 80 117"/>
+<path fill="none" d="M54 129q10-5 14 3M52 136q6-3 10 1M72 169l2 3M79 167l1 3M121 151l1 3M126 149l1 2" stroke-width="1.9"/>
+</g></svg>
+

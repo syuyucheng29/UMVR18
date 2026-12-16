@@ -1,0 +1,32 @@
+/* 共用簡報引擎樣式：16:9 固定畫布、自動縮放 */
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--letterbox,#000)}
+*{box-sizing:border-box}
+.stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;overflow:hidden;transform-origin:50% 50%}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.slide.on{opacity:1;visibility:visible}
+
+/* YouTube：點擊才載入 */
+.yt{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;overflow:hidden}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.yt .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:128px;height:128px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;font-size:52px;padding-left:10px}
+.yt:hover .play{background:#e00}
+.yt .ytlink{position:absolute;right:16px;bottom:16px;background:rgba(0,0,0,.7);color:#fff;text-decoration:none;font:600 20px/1 system-ui,sans-serif;padding:10px 14px;border-radius:8px;z-index:2}
+.yt.playing .play,.yt.playing img{display:none}
+
+video{display:block;width:100%;background:#000}
+.qr svg{display:block;width:100%;height:auto}
+.shot{display:block;width:100%;height:auto}
+
+/* 調數值 demo */
+.tune .lane{position:relative;overflow:hidden}
+.tune .runner{position:absolute;left:0;bottom:0;will-change:transform}
+.tune button{cursor:pointer}
+
+/* 翻頁按鈕與提示 */
+.deck-nav{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;opacity:0;transition:opacity .3s;z-index:9}
+body.mouse .deck-nav{opacity:1}
+.deck-nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer}
+.deck-hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:8px 18px;border-radius:99px;font:15px system-ui,sans-serif;transition:opacity .6s;z-index:9;pointer-events:none}
+.deck-hint.hide{opacity:0}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}*{animation:none!important}}

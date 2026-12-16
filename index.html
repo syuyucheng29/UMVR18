@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI 時代，遊戲程式設計師在做什麼？｜UMVR 2026.12.18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&family=Figtree:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles/deck.css">
+<style>
+:root{
+  --snow:#F4F0EA;--mocha:#6C5544;--deep:#3A2A1E;--pink:#E9A9A0;--ski2:#D48D84;--pinkt:#B4635A;--latte:#9A8071;--line:#E2D9CE;
+  --letterbox:#3A2A1E
+}
+.stage{background:var(--snow);color:var(--deep);font-family:"Noto Sans TC",sans-serif}
+.slide{padding:170px 120px 120px}
+h1{font:900 104px/1.1 "Noto Sans TC",sans-serif;margin:0 0 30px;color:var(--mocha)}
+h2{font:900 76px/1.15 "Noto Sans TC",sans-serif;margin:0;color:var(--mocha)}
+h3{font:900 40px/1.3 "Noto Sans TC",sans-serif;margin:0 0 12px;color:var(--mocha)}
+p,li{font-size:34px;line-height:1.6}
+p{margin:0 0 16px}
+.soft{color:var(--latte)}
+.pk{color:var(--pinkt)}
+.kick{color:var(--pinkt);font-size:30px;font-weight:500;margin-bottom:6px}
+.cols{display:grid;gap:70px}
+a{color:var(--pinkt)}
+.num{font-family:"Figtree",sans-serif;font-weight:800}
+code,.mono{font-family:"Cascadia Code",Consolas,monospace}
+
+/* 滑雪板斜線 */
+.skis{position:absolute;pointer-events:none}
+.skis i{position:absolute;height:22px;border-radius:11px;background:var(--pink)}
+.skis i+i{background:var(--ski2)}
+.uline{display:block;position:relative;width:220px;height:34px;margin:14px 0 30px}
+.uline::before,.uline::after{content:"";position:absolute;left:0;height:9px;width:200px;border-radius:5px;background:var(--pink);transform:rotate(-4deg)}
+.uline::before{top:6px}
+.uline::after{top:22px;left:20px;background:var(--ski2)}
+
+/* 上方雪道進度 */
+.trail{position:absolute;left:120px;right:120px;top:64px;display:flex;align-items:center;gap:24px;font-size:24px;color:var(--latte);z-index:2}
+.trail .bar{flex:1;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 24px,transparent 24px 36px);position:relative}
+.trail .bar i{position:absolute;left:0;top:0;height:100%;width:calc(var(--prog,0)*100%);background:var(--pink);border-radius:4px;transition:width .6s}
+.trail .bar b{position:absolute;top:50%;left:calc(var(--prog,0)*100%);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--mocha);border:6px solid var(--pink);transition:left .6s}
+.trail [data-count]{font-family:"Figtree",sans-serif;font-weight:800}
+
+/* 頁碼牌 */
+.tag{position:absolute;right:120px;bottom:40px;background:var(--mocha);color:var(--snow);font:800 28px "Figtree",sans-serif;padding:8px 22px;border-radius:10px;z-index:2}
+
+/* 雪道指示牌 */
+.sign{display:flex;align-items:center;gap:28px;margin-bottom:8px}
+.sign span{background:var(--mocha);color:var(--snow);font:900 30px "Noto Sans TC",sans-serif;padding:14px 26px;border-radius:14px;position:relative;flex:none}
+.sign span::after{content:"";position:absolute;left:50%;bottom:-36px;width:10px;height:36px;margin-left:-5px;background:var(--latte)}
+.sign h2{font-size:60px}
+.body{margin-top:80px}
+
+/* 封面 */
+.cover{display:grid;grid-template-columns:1fr 820px;align-items:center;gap:40px;padding-top:100px}
+.who{font-size:36px;color:var(--latte)}
+.who b{color:var(--deep)}
+.badge svg{width:100%;display:block}
+
+/* 議程 */
+.runs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px;margin-top:20px}
+.run{border-top:10px solid var(--mocha);padding-top:24px}
+.run:first-child{border-color:var(--pink)}
+.run b{display:block;font:800 72px/1 "Figtree",sans-serif;color:var(--pinkt);margin-bottom:16px}
+.run h3{font-size:38px;color:var(--deep)}
+.run p{font-size:24px;color:var(--latte)}
+
+/* 滑雪板清單 */
+.feat{list-style:none;padding:0;margin:20px 0 36px}
+.feat li{padding:8px 0 8px 56px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:28px;width:34px;height:9px;border-radius:5px;background:var(--pink);box-shadow:8px 13px 0 var(--ski2);transform:rotate(-8deg)}
+
+/* 手機示意 */
+.phone{background:#fff;border:12px solid var(--mocha);border-radius:50px;height:690px;display:flex;flex-direction:column;gap:20px;padding-bottom:22px;overflow:hidden}
+.ph-top{background:var(--mocha);color:var(--snow);font-size:26px;padding:14px 26px}
+.msg{max-width:80%;font-size:25px;padding:12px 18px;margin:0 22px;border-radius:20px}
+.them{background:var(--snow);align-self:flex-start}
+.me{background:var(--pink);align-self:flex-end}
+.sys{align-self:center;font-size:20px;color:var(--latte)}
+.note{font-size:20px;color:var(--latte);text-align:center;margin-top:auto}
+.btn{display:inline-block;background:var(--mocha);color:var(--snow);border-radius:99px;padding:14px 32px;font:800 30px "Figtree",sans-serif;text-decoration:none}
+
+/* 影片、截圖 */
+.frame{border-radius:28px;overflow:hidden;background:#000;box-shadow:16px 16px 0 var(--pink)}
+.frame.shotf{background:#fff;border:4px solid var(--mocha)}
+.stat{display:grid;gap:20px;margin-top:10px}
+.stat div{border-left:10px solid var(--pink);padding:6px 0 6px 26px}
+.stat b{display:block;font:800 60px/1.15 "Figtree","Noto Sans TC",sans-serif;color:var(--mocha)}
+.stat span{font-size:26px;color:var(--latte)}
+
+/* 卡片 */
+.card{background:#fff;border:4px solid var(--mocha);border-radius:28px;padding:44px 48px}
+.card p,.card li{font-size:32px}
+.card h3{font-size:46px}
+.tall>*{min-height:340px}
+.card.pk2{border-color:var(--pink);box-shadow:12px 12px 0 var(--pink)}
+.card.dark{background:var(--mocha);color:var(--snow)}
+.card.dark h3{color:var(--snow)}
+.card .feat{margin:10px 0 0}
+.lab{display:inline-block;font:800 24px "Figtree","Noto Sans TC",sans-serif;color:var(--snow);background:var(--mocha);padding:4px 16px;border-radius:8px;margin-bottom:16px}
+.lab.p{background:var(--pinkt)}
+.lab.g{background:var(--latte)}
+
+/* 流程 */
+.flow{display:flex;align-items:stretch}
+.flow .st{flex:1;background:#fff;border:4px solid var(--mocha);border-radius:24px;padding:26px 22px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.flow .st b{display:block;font:800 26px "Figtree",sans-serif;color:var(--pinkt);margin-bottom:8px}
+.flow .st p{margin:0;font-size:34px;line-height:1.4;font-weight:500}
+.flow .st small{display:block;font-size:22px;color:var(--latte);margin-top:6px}
+.flow .st.hl{background:var(--mocha);color:var(--snow);border-color:var(--mocha)}
+.flow .st.hl b{color:var(--pink)}
+.flow .st.hl small{color:var(--line)}
+.flow .ar{flex:none;width:64px;position:relative}
+.flow .ar::before{content:"";position:absolute;left:12px;right:18px;top:50%;height:8px;margin-top:-4px;border-radius:4px;background:var(--pink)}
+.flow .ar::after{content:"";position:absolute;right:8px;top:50%;width:22px;height:22px;margin-top:-11px;border-top:8px solid var(--ski2);border-right:8px solid var(--ski2);transform:rotate(45deg);border-radius:3px}
+
+.flow.v{flex-direction:column}
+.flow.v .ar{height:56px;width:auto}
+.flow.v .ar::before{left:50%;right:auto;top:6px;bottom:18px;width:8px;height:auto;margin:0 0 0 -4px}
+.flow.v .ar::after{left:50%;right:auto;top:auto;bottom:10px;margin:0 0 0 -11px;transform:rotate(135deg)}
+/* 大字句 */
+.quote{font:900 88px/1.3 "Noto Sans TC",sans-serif;color:var(--mocha);margin:0}
+.quote em{font-style:normal;color:var(--pinkt)}
+
+/* 提示詞 */
+.prompt{background:#fff;border-radius:24px;border-left:14px solid var(--pink);padding:32px 40px;font-size:38px;line-height:1.6;margin:0 0 24px}
+.prompt.bad{border-left-color:var(--line);color:var(--latte)}
+.prompt.bad s{text-decoration-color:var(--ski2);text-decoration-thickness:3px}
+.verdict{font:800 30px "Figtree","Noto Sans TC",sans-serif;margin:0 0 10px}
+
+/* 上下文條 */
+.ctx{display:flex;height:120px;border:4px solid var(--mocha);border-radius:24px;overflow:hidden;background:#fff}
+.ctx div{display:grid;place-items:center;font-size:26px;font-weight:500;border-right:3px dashed var(--line);color:var(--deep);background:#EFE7DD}
+.ctx div:nth-child(even){background:#E6DBCE}
+.ctx .new{background:var(--pink)!important;color:var(--deep);font-weight:900}
+.ctx .free{background:#fff!important;color:var(--latte)}
+
+/* 時間軸（快取） */
+.tl{position:relative;height:200px;margin-top:40px}
+.tl .ln{position:absolute;left:0;right:0;top:96px;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 24px,transparent 24px 36px)}
+.tl .seg{position:absolute;top:92px;height:16px;border-radius:8px;background:var(--pink)}
+.tl .dot{position:absolute;top:84px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--mocha);border:7px solid var(--pink)}
+.tl .dot.x{background:#fff;border-color:var(--latte)}
+.tl .cap{position:absolute;width:300px;margin-left:-150px;text-align:center;font-size:26px;line-height:1.4}
+.tl .cap.up{top:0}
+.tl .cap.dn{top:140px;color:var(--latte)}
+
+/* 調數值 */
+.steps{display:flex;gap:18px;align-items:center;margin:30px 0 0}
+.steps button{font:800 40px "Figtree",sans-serif;min-width:120px;height:96px;border-radius:20px;border:4px solid var(--mocha);background:#fff;color:var(--mocha)}
+.steps button.on{background:var(--mocha);color:var(--snow)}
+.steps button.meh{border-style:dashed;border-color:var(--latte);color:var(--latte)}
+.steps i{font-style:normal;font-size:34px;color:var(--latte)}
+.tune .lane{height:250px;margin-top:30px;background:linear-gradient(var(--mocha) 0 78%,var(--snow) 78%);border:4px solid var(--mocha);border-radius:30px}
+.tune .runner{bottom:22px}
+.tune .runner img{width:160px;display:block}
+
+/* 晶片 */
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.chip{background:#fff;border:4px solid var(--mocha);border-radius:20px;padding:26px 20px;text-align:center;font-size:32px;font-weight:500}
+.chip.off{border-style:dashed;border-color:var(--latte);color:var(--latte);background:transparent}
+.chip.off s{text-decoration-color:var(--ski2);text-decoration-thickness:3px}
+
+/* QR */
+.item{display:grid;grid-template-columns:160px 1fr;gap:26px;align-items:center;border-top:4px solid var(--line);padding:16px 0}
+.item .qr{border-radius:12px;overflow:hidden;border:4px solid var(--mocha);background:#fff}
+.item p{margin:0;font-weight:900}
+.item small{font-size:22px;color:var(--latte);word-break:break-all}
+
+/* 書 */
+.book{width:380px;height:500px;background:var(--mocha);border-radius:10px 24px 24px 10px;position:relative;box-shadow:16px 16px 0 var(--pink);color:var(--snow);padding:60px 46px 0 70px}
+.book::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:10px;background:var(--deep);opacity:.35}
+.book b{display:block;font:900 54px/1.25 "Noto Sans TC",sans-serif}
+.book small{display:block;font:800 24px "Figtree",sans-serif;color:var(--pink);margin-top:20px;letter-spacing:.04em}
+.book .lens{position:absolute;right:46px;bottom:56px;width:130px;height:130px;border-radius:50%;border:12px solid var(--snow)}
+.book .lens::after{content:"";position:absolute;right:-46px;bottom:-30px;width:60px;height:16px;border-radius:8px;background:var(--snow);transform:rotate(40deg)}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="skis" style="left:-120px;bottom:-60px;width:560px;height:300px;transform:rotate(-24deg)"><i style="left:0;top:120px;width:520px"></i><i style="left:60px;top:170px;width:520px"></i></div>
+  <div class="trail">雪道<span class="bar"><i></i><b></b></span><span data-count>1 / 1</span></div>
+  <div class="tag">P.<span data-now>1</span></div>
+
+  <!-- ===== 開場 ===== -->
+
+  <!-- 封面 -->
+  <section class="slide cover">
+    <div>
+      <p class="kick">UMVR 職涯分享・2026.12.18</p>
+      <h1>AI 時代，<br>遊戲程式設計師<br>在做什麼？</h1>
+      <span class="uline"></span>
+      <p class="who"><b>許育誠</b>　UMVR07 ／ 中華網龍 吞食團隊</p>
+    </div>
+    <div class="badge">
+      <svg viewBox="0 0 820 760" aria-label="圍著條紋圍巾、踩滑雪板的北極熊">
+        <circle cx="410" cy="380" r="370" fill="#6C5544"/>
+        <path d="M60 520 Q410 440 770 520 A370 370 0 0 1 50 520Z" fill="#F4F0EA"/>
+        <path d="M120 560 Q410 500 700 560" stroke="#DDD2C6" stroke-width="6" fill="none" stroke-dasharray="26 20"/>
+        <g fill="#F4F0EA" opacity=".6"><circle cx="230" cy="190" r="8"/><circle cx="560" cy="150" r="6"/><circle cx="640" cy="300" r="7"/><circle cx="170" cy="360" r="5"/><circle cx="410" cy="110" r="5"/></g>
+        <image href="styles/assets/polar-bear.svg" x="170" y="110" width="480" height="576"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 自我介紹 -->
+  <section class="slide">
+    <p class="kick">先自我介紹</p>
+    <h2>資展結業，到中華網龍五年</h2>
+    <span class="uline"></span>
+    <div class="cols" style="grid-template-columns:1fr 1fr 1fr;margin-top:30px">
+      <div class="stat"><div><b>UMVR07</b><span>資展 Unity 班學長</span></div></div>
+      <div class="stat"><div><b>5 年</b><span>中華網龍・吞食團隊</span></div></div>
+      <div class="stat"><div><b>2～3 年</b><span>跟主管一起面試新人、來看成果發表</span></div></div>
+    </div>
+    <div class="card" style="margin-top:70px">
+      <p class="soft" style="font-size:26px;margin-bottom:6px">公司的遊戲</p>
+      <p style="font-size:40px;font-weight:900;margin:0;color:var(--mocha)">吞食天地・金庸群俠傳・漂流幻境・三國鼎立</p>
+    </div>
+  </section>
+
+  <!-- 夢語時光 -->
+  <section class="slide">
+    <div class="cols" style="grid-template-columns:1fr 500px;align-items:center">
+      <div>
+        <p class="kick">小小業配：我現在在做的遊戲</p>
+        <h2 style="font-size:100px">夢語時光</h2>
+        <span class="uline"></span>
+        <p>跟你喜歡的角色聊天，就像在 LINE 上跟同學說話。</p>
+        <ul class="feat">
+          <li>沒有喜歡的角色？自己捏一個</li>
+          <li>把角色拉進同一個群組玩狼人殺</li>
+          <li>自訂世界規則：荒島求生、男子宿舍日常</li>
+        </ul>
+        <a class="btn" href="https://t2d.walkfun.net/" target="_blank" rel="noopener">t2d.walkfun.net ↗</a>
+      </div>
+      <div class="phone">
+        <div class="ph-top">學長 ・ 線上</div>
+        <div class="msg them">今天的作業寫完了嗎？</div>
+        <div class="msg me">還沒⋯⋯可以幫我看一下 bug 嗎</div>
+        <div class="msg them">拿來，我看看。</div>
+        <div class="msg sys">「狼人殺之夜」已建立・4 位角色加入</div>
+        <div class="note">示意畫面</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 議程 -->
+  <section class="slide">
+    <h2>今天的五條雪道</h2>
+    <span class="uline"></span>
+    <div class="runs">
+      <div class="run"><b>1</b><h3>AI 發展到哪裡</h3><p>黎曼猜想、Astra 6.3、SOZOPOP</p></div>
+      <div class="run"><b>2</b><h3>我平常怎麼用 AI</h3><p>Unity MCP、Orca、全 AI 化營運</p></div>
+      <div class="run"><b>3</b><h3>求職：現在要會什麼</h3><p>Agent、LLM API、RAG</p></div>
+      <div class="run"><b>4</b><h3>跟 AI 合作的技巧</h3><p>Git、Context Rot、問對問題</p></div>
+      <div class="run"><b>5</b><h3>用 AI 做遊戲</h3><p>設計、HTML 原型、要不要引擎</p></div>
+    </div>
+  </section>
+
+  <!-- ===== 第 1 道 ===== -->
+
+  <!-- 黎曼猜想 -->
+  <!-- TODO：黎曼猜想的消息請講者補上原始出處 -->
+  <section class="slide">
+    <div class="sign"><span>第 1 道</span><h2>AI 發展到哪裡</h2></div>
+    <div class="cols body" style="grid-template-columns:1.1fr 1fr;align-items:center">
+      <div>
+        <p class="kick">上個月的消息</p>
+        <p class="quote" style="font-size:80px">黎曼猜想，<br>被 <em>AI</em> 證明了</p>
+        <span class="uline"></span>
+        <p class="soft">Anthropic 的數學家用 Claude 內部模型完成證明</p>
+      </div>
+      <div class="stat">
+        <div><b>千禧年難題</b><span>好幾代天才數學家都想解的題目</span></div>
+        <div><b>數十年～百年</b><span>這半年 AI 陸續解出好幾題沒人解得出的證明</span></div>
+        <div><b>極度複雜的邏輯</b><span>AI 已經處理得來</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 信任程度 -->
+  <section class="slide">
+    <div class="sign"><span>第 1 道</span><h2>所以我們現在多信任 AI？</h2></div>
+    <p class="body" style="font-size:40px;font-weight:500">絕大部分的開發都交給它，人工只盯「錯了會出大事」的地方。</p>
+    <div class="cols tall" style="grid-template-columns:1fr 1fr;margin-top:60px">
+      <div class="card dark">
+        <span class="lab p">仔細看、仔細測</span>
+        <h3>儲值相關</h3>
+        <p style="margin:0">花心思測試，看它到底改了什麼</p>
+      </div>
+      <div class="card">
+        <span class="lab g">稍微看看，甚至不看</span>
+        <h3>顯示、遊玩上的問題</h3>
+        <p style="margin:0">不看程式碼就合併，<b class="pk">但還是會實測</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Astra 6.3 -->
+  <section class="slide">
+    <div class="sign"><span>第 1 道</span><h2>AI 發展到哪裡</h2></div>
+    <div class="cols body" style="grid-template-columns:1.6fr 1fr">
+      <div class="frame yt" data-id="ElvuVhPBqFM"><img alt="GPT Astra 6.3 生成的遊戲場景"><span class="play">▶</span><a class="ytlink" href="https://www.youtube.com/watch?v=ElvuVhPBqFM" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
+      <div>
+        <h2 style="font-size:56px;color:var(--deep)">GPT Astra 6.3：簡單的提示詞，跑出 3A 場景</h2>
+        <div class="stat" style="margin-top:30px">
+          <div><b>0</b><span>人工建模</span></div>
+          <div><b>約 US$200</b><span>每月額度，也許就做得出來</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOZOPOP -->
+  <section class="slide">
+    <div class="sign"><span>第 1 道</span><h2>SOZOPOP：用聊天做遊戲</h2></div>
+    <div class="cols body" style="grid-template-columns:1.6fr 1fr">
+      <div class="frame yt" data-id="BTY_kR9WItw"><img alt="SOZOPOP 平台介紹影片"><span class="play">▶</span><a class="ytlink" href="https://www.youtube.com/watch?v=BTY_kR9WItw" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
+      <div>
+        <p style="font-size:36px;font-weight:500;margin-bottom:0">不寫程式、不畫畫，寫好提示詞，等一兩個小時：</p>
+        <ul class="feat" style="margin-top:10px">
+          <li>繪圖、程式</li>
+          <li>可以調數值的測試框架</li>
+          <li>音效、特效</li>
+          <li>連開場動畫都有</li>
+        </ul>
+        <a class="btn" href="https://sozopop.com/?lang=zh-TW" target="_blank" rel="noopener">sozopop.com ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 危機感 -->
+  <section class="slide" style="display:flex;flex-direction:column;justify-content:center;padding-top:120px">
+    <p class="kick">看到這些之後</p>
+    <p class="quote">程式設計師這個職位，<br>我還能掛<em>多久</em>？</p>
+    <span class="uline"></span>
+    <p class="soft" style="font-size:38px">可能一兩年內就會被換掉。這是現在 AI 發展到的情況。</p>
+  </section>
+
+  <!-- ===== 第 2 道 ===== -->
+
+  <!-- Unity MCP -->
+  <section class="slide">
+    <div class="sign"><span>第 2 道</span><h2>先推薦一個工具：Unity MCP</h2></div>
+    <div class="cols body" style="grid-template-columns:1fr 420px;align-items:center">
+      <div>
+        <p style="font-size:40px;font-weight:500">裝上之後，Agent 可以直接操作 Unity 編輯器。</p>
+        <ul class="feat">
+          <li>幫你建物件</li>
+          <li>改場景</li>
+          <li>跑測試</li>
+        </ul>
+        <a class="btn" href="https://github.com/CoplayDev/unity-mcp" target="_blank" rel="noopener">github.com/CoplayDev/unity-mcp ↗</a>
+      </div>
+      <div class="card pk2" style="padding:30px;text-align:center">
+        <div class="qr" data-url="https://github.com/CoplayDev/unity-mcp"></div>
+        <p class="soft" style="font-size:24px;margin:14px 0 0">掃描開啟 GitHub</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Orca -->
+  <section class="slide">
+    <div class="sign"><span>第 2 道</span><h2>我平常怎麼用 AI</h2></div>
+    <div class="cols body" style="grid-template-columns:1.75fr 1fr">
+      <div class="frame shotf"><img class="shot" src="orca-screenshot-2.png" alt="Orca 介面：在 Claude Code 裡交代任務"></div>
+      <div>
+        <h2 style="font-size:56px;color:var(--deep)">Orca：一個介面管所有 Agent</h2>
+        <ul class="feat">
+          <li>GPT、Claude 整合在一起，自由呼叫</li>
+          <li>同時指揮好幾個 Agent</li>
+          <li>分支衝突？按一下就幫你解</li>
+        </ul>
+        <p class="soft" style="font-size:26px">各家官方前端也會慢慢追上，方便就好。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ctrl+G -->
+  <section class="slide">
+    <div class="sign"><span>第 2 道</span><h2>小技巧：長需求用 Ctrl+G 寫</h2></div>
+    <div class="cols body" style="grid-template-columns:1fr 560px">
+      <div>
+        <p style="font-size:36px">在 Claude Code、Codex 的終端機裡打長文很難編輯。</p>
+        <div class="flow" style="margin:30px 0 40px">
+          <div class="st"><b>1</b><p>按 <span class="num">Ctrl+G</span></p></div><div class="ar"></div>
+          <div class="st"><b>2</b><p>在 VS Code 寫好、存檔、關掉</p></div><div class="ar"></div>
+          <div class="st hl"><b>3</b><p>內容回到輸入框，送出</p></div>
+        </div>
+        <p class="soft" style="font-size:28px;margin-bottom:10px">設定：把環境變數 VISUAL 或 EDITOR 設成</p>
+        <p class="mono" style="font-size:44px;font-weight:700;color:var(--mocha);margin:0">code --wait</p>
+        <p class="soft" style="font-size:26px"><span class="mono">--wait</span> 很重要：終端機會等你關掉檔案才繼續。</p>
+      </div>
+      <div>
+        <div class="item"><div class="qr" data-url="https://code.claude.com/docs/en/interactive-mode"></div><div><p>Claude Code 說明</p><small>code.claude.com/docs/en/interactive-mode</small></div></div>
+        <div class="item"><div class="qr" data-url="https://learn.chatgpt.com/docs/cli-customization"></div><div><p>Codex 說明</p><small>learn.chatgpt.com/docs/cli-customization</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 日常 -->
+  <section class="slide">
+    <div class="sign"><span>第 2 道</span><h2>平常的工作，其實很單純</h2></div>
+    <div class="cols body" style="grid-template-columns:1fr 1.5fr;align-items:center">
+      <div>
+        <div class="flow v">
+          <div class="st"><p>好好敘述需求</p></div>
+          <div class="ar"></div>
+          <div class="st"><p>看它跑（跑很久就休息一下）</p></div>
+          <div class="ar"></div>
+          <div class="st"><p>看結果，再提意見</p></div>
+        </div>
+        <p class="pk" style="font-size:40px;font-weight:900;margin-top:36px">反正就是：用吧。</p>
+      </div>
+      <div class="frame shotf"><img class="shot" src="orca-screenshot-1.png" alt="Orca 介面：這份簡報的製作過程"></div>
+    </div>
+    <p class="soft" style="position:absolute;right:120px;bottom:100px;font-size:22px">↑ 這份簡報就是這樣做出來的</p>
+  </section>
+
+  <!-- 全 AI 化營運 -->
+  <section class="slide">
+    <div class="sign"><span>第 2 道</span><h2>試驗中：讓舊遊戲全 AI 化營運</h2></div>
+    <p class="body" style="font-size:40px">已上線、維護人力少的遊戲（例如吞食天地）：</p>
+    <div class="flow" style="margin-top:40px;height:290px">
+      <div class="st"><b>企劃／營運</b><p>想到新玩法、<br>要調整</p></div><div class="ar"></div>
+      <div class="st"><b>直接跟 AI 說</b><p>描述需求</p></div><div class="ar"></div>
+      <div class="st hl"><b>AI</b><p>改程式碼、<br>改數值</p></div><div class="ar"></div>
+      <div class="st hl"><b>AI</b><p>打包、部署、<br>上線</p></div>
+    </div>
+    <p class="soft" style="margin-top:30px;text-align:right">不用再有人手動建置遊戲、把檔案丟來丟去。</p>
+  </section>
+
+  <!-- 分工變模糊 -->
+  <section class="slide">
+    <div class="sign"><span>第 2 道</span><h2>分工越來越模糊</h2></div>
+    <div class="cols body tall" style="grid-template-columns:1fr 1fr">
+      <div class="card">
+        <span class="lab">企劃</span>
+        <h3>直接指揮 Agent 改遊戲</h3>
+        <ul class="feat"><li>改遊戲裡的內容</li><li>慢慢連伺服器程式碼都能改</li></ul>
+      </div>
+      <div class="card pk2">
+        <span class="lab p">程式</span>
+        <h3>也要對遊戲有想法</h3>
+        <ul class="feat"><li>營運活動有什麼意見？</li><li>什麼新功能能吸引玩家？</li></ul>
+      </div>
+    </div>
+    <p style="margin-top:50px;font-size:36px;font-weight:500">遊戲程式這個職位，已經在被要求改變了。</p>
+  </section>
+
+  <!-- ===== 第 3 道 ===== -->
+
+  <!-- 求職條件 -->
+  <section class="slide">
+    <div class="sign"><span>第 3 道</span><h2>求職：收人條件變嚴格了</h2></div>
+    <p class="body soft" style="font-size:32px">今年部門縮編。這一年來，我們已經不收「單純寫程式」的職位。</p>
+    <div class="cols tall" style="grid-template-columns:1fr 1fr;margin-top:60px">
+      <div class="card dark">
+        <span class="lab p">必要條件</span>
+        <h3 style="font-size:64px">會用 Agent</h3>
+        <p style="margin:0">不會的話，基本上不可能錄取</p>
+      </div>
+      <div class="card pk2">
+        <span class="lab">公司會非常有興趣</span>
+        <h3 style="font-size:64px">會用 API 串接 LLM</h3>
+        <p style="margin:0">有能力做出像 ChatGPT 這樣的服務</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NPC 串 LLM -->
+  <section class="slide">
+    <div class="sign"><span>第 3 道</span><h2>例子：會聊天的 NPC</h2></div>
+    <div class="cols body" style="grid-template-columns:320px 1fr;gap:40px;align-items:center">
+      <div class="card" style="text-align:center;padding:30px 24px">
+        <span class="lab g">以前</span>
+        <p style="margin:0">NPC 讀文本，<br>回固定的話</p>
+      </div>
+      <div class="flow" style="height:260px">
+        <div class="st"><b>玩家</b><p>對 NPC 說話</p></div><div class="ar"></div>
+        <div class="st hl"><b>你的服務</b><p>玩家的話<br>＋遊戲知識</p></div><div class="ar"></div>
+        <div class="st"><b>LLM API</b><p>語言模型<br>產生回覆</p></div><div class="ar"></div>
+        <div class="st"><b>玩家</b><p>收到 NPC<br>的回答</p></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:50px;border-style:dashed;border-color:var(--latte);background:transparent">
+      <p style="margin:0;font-size:30px"><b>Agent 也是這樣：</b>查你的專案 → 連同請求送給模型 → 模型決定下一步（再查、改程式）→ 來回幾次 → 回報完成</p>
+    </div>
+  </section>
+
+  <!-- RAG -->
+  <section class="slide">
+    <div class="sign"><span>第 3 道</span><h2>關鍵字：RAG ＋ 向量資料庫</h2></div>
+    <div class="cols body" style="grid-template-columns:1fr 1fr;gap:50px">
+      <div>
+        <p style="font-size:30px"><b>向量資料庫</b>：把文字轉成一串數字，意思相近的句子，數字也靠得近。</p>
+        <p style="font-size:30px"><b>RAG</b>：AI 回答前，先去資料庫找相關資料，連同問題一起交給 AI。</p>
+        <div class="card" style="margin-top:30px;padding:26px 32px">
+          <p class="soft" style="font-size:24px;margin-bottom:6px">為什麼不把資料全部塞進去？</p>
+          <p style="margin:0;font-size:30px;font-weight:500">塞不下、又貴又慢，還會造成上下文污染</p>
+        </div>
+      </div>
+      <div class="flow v">
+        <div class="st" style="text-align:left"><b>玩家問</b><p>「北邊那條龍是被誰打倒的？」</p></div>
+        <div class="ar"></div>
+        <div class="st" style="text-align:left"><b>找意思最接近的幾段</b><p>「屠龍英雄是某某某」<small>用字不同也找得到</small></p></div>
+        <div class="ar"></div>
+        <div class="st hl" style="text-align:left"><b>送給語言模型</b><p>資料＋NPC 人設＋玩家問題<small>→ 回出符合遊戲設定的答案</small></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作品與報告 -->
+  <section class="slide">
+    <div class="sign"><span>第 3 道</span><h2>還有兩件事</h2></div>
+    <div class="cols body tall" style="grid-template-columns:1fr 1.3fr">
+      <div class="card dark">
+        <span class="lab p">什麼時候都需要</span>
+        <h3 style="font-size:52px">完整的作品</h3>
+      </div>
+      <div class="card pk2">
+        <span class="lab">報告的時候</span>
+        <h3 style="font-size:52px">不要逐字念 AI 寫的稿</h3>
+        <p>最近聽 Python 班報告，大約 <b class="num pk" style="font-size:40px">1/5～1/4</b> 的同學照念。</p>
+        <p style="margin:0">盡量內化成你平常講話的樣子。</p>
+      </div>
+    </div>
+    <p class="soft" style="margin-top:50px">AI 審美疲勞：Gemini 有 Gemini 的味道，Claude 有 Claude 的敘事風格，一聽就知道。</p>
+  </section>
+
+  <!-- ===== 第 4 道 ===== -->
+
+  <!-- Git -->
+  <section class="slide">
+    <div class="sign"><span>第 4 道</span><h2>做完一批，就用 Git 存檔</h2></div>
+    <div class="body" style="position:relative;height:300px;margin-top:180px">
+      <div class="tl" style="margin:0">
+        <div class="ln"></div>
+        <div class="seg" style="left:0;width:72%"></div>
+        <div class="dot" style="left:12%"></div><div class="cap up" style="left:12%">需求 A 完成</div><div class="cap dn num" style="left:12%">commit</div>
+        <div class="dot" style="left:38%"></div><div class="cap up" style="left:38%">需求 B 完成</div><div class="cap dn num" style="left:38%">commit</div>
+        <div class="dot" style="left:64%"></div><div class="cap up" style="left:64%">成果不錯</div><div class="cap dn num" style="left:64%">commit</div>
+        <div class="dot x" style="left:88%"></div><div class="cap up pk" style="left:88%;font-weight:900">AI 改壞了！</div><div class="cap dn" style="left:88%">退回上一個存檔</div>
+      </div>
+    </div>
+    <p style="font-size:40px;margin-top:60px">需求越大，AI 一次改的東西越多。存好每個階段，要回退才不痛苦。</p>
+  </section>
+
+  <!-- Context Rot -->
+  <section class="slide">
+    <div class="sign"><span>第 4 道</span><h2>Context Rot：上下文污染</h2></div>
+    <p class="body" style="font-size:34px">每個 Session 有上下文額度，常見 <b class="num">200K</b> 或 <b class="num">1M</b> token。塞越多，新請求越容易被淹沒。</p>
+    <div class="ctx" style="margin-top:30px">
+      <div style="flex:3">任務 A</div><div style="flex:3">任務 B</div><div style="flex:2">試了 3 次還沒修好</div><div style="flex:3">任務 C</div><div class="new" style="flex:1.2">新請求</div><div class="free" style="flex:1.5">剩下</div>
+    </div>
+    <div class="cols" style="grid-template-columns:1fr 1fr;gap:40px;margin-top:50px">
+      <div class="card"><h3>卡住了，就換新 Session</h3><p style="margin:0">把問題和目前成果帶過去，腦袋清楚了也許就解掉了</p></div>
+      <div class="card"><h3>規劃和實作分開</h3><p style="margin:0">強的模型先規劃，再開新 Session，用小一點的模型實作</p></div>
+    </div>
+  </section>
+
+  <!-- 快取失效 -->
+  <section class="slide">
+    <div class="sign"><span>第 4 道</span><h2>順帶一提：快取失效</h2></div>
+    <p class="body" style="font-size:34px">每送一句話，AI 都要把整段上下文讀一遍。讀過的部分會先快取起來。</p>
+    <div class="tl" style="margin-top:50px">
+      <div class="ln"></div>
+      <div class="seg" style="left:6%;width:30%"></div>
+      <div class="dot" style="left:6%"></div><div class="cap up" style="left:6%">送出</div>
+      <div class="dot" style="left:20%"></div><div class="cap up" style="left:20%">很快又問</div><div class="cap dn" style="left:20%">沿用快取，又快又便宜</div>
+      <div class="dot" style="left:36%"></div><div class="cap up" style="left:36%">再問</div><div class="cap dn" style="left:36%">每用一次重新計時</div>
+      <div class="dot x" style="left:88%"></div><div class="cap up pk" style="left:88%;font-weight:900">離開太久才回來</div><div class="cap dn" style="left:88%">整段重算，又慢又燒額度</div>
+    </div>
+    <div class="cols" style="grid-template-columns:1fr 1.3fr;gap:40px;margin-top:40px">
+      <div class="stat"><div><b>5 分鐘</b><span>Claude API 預設沒用到就失效（可付費延長成 1 小時）</span></div></div>
+      <div class="card pk2"><p style="margin:0;font-size:30px">上下文已經很長、又休息很久？<br><b>整理重點，開新的 Session。</b></p></div>
+    </div>
+  </section>
+
+  <!-- 記憶 -->
+  <section class="slide">
+    <div class="sign"><span>第 4 道</span><h2>多用它，它會越來越懂你</h2></div>
+    <div class="cols body" style="grid-template-columns:1fr 1fr;align-items:center">
+      <div>
+        <p style="font-size:40px;font-weight:500">它會記下你的習慣。</p>
+        <ul class="feat">
+          <li>遊戲放在 A 資料夾</li>
+          <li>文件放在 B 資料夾，你常叫它看</li>
+          <li>之後講 A 的需求，它會自動去讀 B</li>
+        </ul>
+      </div>
+      <div class="card pk2">
+        <span class="lab g">注意</span>
+        <h3>換一台電腦就沒了</h3>
+        <p style="margin:0">這些記憶存在電腦上的某個資料夾裡</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 不要角色扮演 -->
+  <section class="slide">
+    <div class="sign"><span>第 4 道</span><h2>不用再叫 AI 角色扮演</h2></div>
+    <div class="body">
+      <p class="verdict soft">半年、一年前流行的寫法</p>
+      <div class="prompt bad"><s>你是一個專業的 C# 程式設計師，你現在需要做……</s></div>
+      <p class="soft" style="font-size:28px;margin:0 0 40px">現在認為表現會比較差：AI 可能誤解出奇怪的意思（例如「優秀的程式設計師＝不懂美感」？）</p>
+      <p class="verdict pk">現在的寫法</p>
+      <div class="prompt">直接說你要什麼。</div>
+    </div>
+  </section>
+
+  <!-- 讓它教你 -->
+  <section class="slide">
+    <div class="sign"><span>第 4 道</span><h2>讓它教你，也讓它一次給多個方案</h2></div>
+    <div class="cols body" style="grid-template-columns:1fr 1fr;gap:50px;margin-top:120px">
+      <div>
+        <span class="lab">不熟的領域</span>
+        <div class="prompt">我並不是專業的程式設計人員，請你提供我<b>四種程式架構</b>，並教我其中的細節。</div>
+        <p class="soft" style="font-size:30px">看到別的做法和影響，還能繼續追問。</p>
+      </div>
+      <div>
+        <span class="lab p">不想來回改</span>
+        <div class="prompt">請你一次製作<b>四種差異很大的介面</b>，供我選取。</div>
+        <p class="soft" style="font-size:30px">不然它會照第一個想法直接做，你不滿意又要教它改。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 整套流程問它 -->
+  <section class="slide">
+    <div class="sign"><span>第 4 道</span><h2>把整套流程拿去問它</h2></div>
+    <p class="soft" style="font-size:30px;margin:60px 0 0">例：把介面設計圖做進 Unity</p>
+    <p class="verdict soft" style="margin-top:20px">原本：每一步都自己來</p>
+    <div class="flow" style="height:140px">
+      <div class="st"><p>畫設計圖</p></div><div class="ar"></div>
+      <div class="st"><p>叫 AI 一個個畫零件</p></div><div class="ar"></div>
+      <div class="st"><p>手動修尺寸<small>要 125×125，它給 1080×1920</small></p></div><div class="ar"></div>
+      <div class="st"><p>Unity 裡對著疊</p></div>
+    </div>
+    <p class="verdict pk" style="margin-top:28px">問了 AI 之後：整段自動化</p>
+    <div class="flow" style="height:140px">
+      <div class="st hl"><p>程式擷取設計圖元件</p></div><div class="ar"></div>
+      <div class="st hl"><p>叫 GPT 畫圖</p></div><div class="ar"></div>
+      <div class="st hl"><p>自己審一輪、調畫素</p></div><div class="ar"></div>
+      <div class="st hl"><p>放進 Unity 疊好</p></div>
+    </div>
+    <p class="pk" style="margin-top:20px;font-size:36px;font-weight:900;text-align:right">問問看又沒損失。</p>
+  </section>
+
+  <!-- ===== 第 5 道 ===== -->
+
+  <!-- 回到核心 -->
+  <section class="slide" style="display:flex;flex-direction:column;justify-content:center;padding-top:150px">
+    <div class="sign" style="margin-bottom:70px"><span>第 5 道</span><h2>用 AI 做遊戲</h2></div>
+    <p class="kick">工具這麼強，我們終於可以回到核心</p>
+    <p class="quote">你要給玩家<br>什麼樣的<em>體驗</em>？</p>
+    <span class="uline"></span>
+    <p class="soft" style="font-size:36px">以前技術門檻把人分成程式和企劃；現在大家都能專注在玩法上。</p>
+  </section>
+
+  <!-- 遊戲設計的藝術 -->
+  <section class="slide">
+    <div class="sign"><span>第 5 道</span><h2>推薦一本書</h2></div>
+    <div class="cols body" style="grid-template-columns:440px 1fr;align-items:center">
+      <div class="book"><b>遊戲設計<br>的藝術</b><small>THE ART OF<br>GAME DESIGN</small><span class="lens"></span></div>
+      <div>
+        <p style="font-size:38px;font-weight:500">不教引擎、不教技術，給你上百個「透鏡」：一組組拿來檢視自己遊戲的問題。</p>
+        <ul class="feat">
+          <li>玩家心理、故事、平衡、介面</li>
+          <li>測試、團隊合作</li>
+          <li>例：玩家通常不想扮演弱勢、骯髒的角色</li>
+        </ul>
+        <p class="pk" style="font-weight:900">技術門檻越低，越是設計能力決定好不好玩。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 兩倍調數值 -->
+  <section class="slide">
+    <div class="sign"><span>第 5 道</span><h2>調數值，用兩倍來調</h2></div>
+    <p class="soft" style="margin-top:50px">1.1、1.2 根本感覺不出差別。直接 ×2，太慢再 ×2，太快就取中間。點點看：</p>
+    <div class="tune" data-tune>
+      <div class="steps">
+        <button data-v="1" class="on">1</button><i>→</i>
+        <button data-v="1.1" class="meh">1.1</button><i>✗</i>
+        <button data-v="2">2</button><i>→</i>
+        <button data-v="4">4</button><i>→</i>
+        <button data-v="3">3</button>
+        <span style="margin-left:auto;font-size:32px;color:var(--latte)">走路速度 <b class="tv num" style="font-size:72px;color:var(--mocha)">1</b></span>
+      </div>
+      <div class="lane"><div class="runner"><img src="styles/assets/polar-bear.svg" alt=""></div></div>
+    </div>
+  </section>
+
+  <!-- 功能服務核心 -->
+  <section class="slide">
+    <div class="sign"><span>第 5 道</span><h2>每個功能，都在服務核心嗎？</h2></div>
+    <p class="body" style="font-size:34px">如果遊戲的核心是<b class="pk">「恐怖的氣氛」</b>，這些功能哪些會破壞體驗？</p>
+    <div class="chips" style="margin-top:40px">
+      <div class="chip">黑暗中探索</div>
+      <div class="chip">手電筒電量</div>
+      <div class="chip">躲藏、逃跑</div>
+      <div class="chip">解謎找出口</div>
+      <div class="chip off"><s>可愛換裝系統</s></div>
+      <div class="chip off"><s>每日簽到彩帶動畫</s></div>
+    </div>
+    <p class="soft" style="margin-top:40px;font-size:28px">（功能為示意）會影響的，要不要拿掉？</p>
+  </section>
+
+  <!-- HTML 原型 -->
+  <section class="slide">
+    <div class="sign"><span>第 5 道</span><h2>先用 HTML 做原型</h2></div>
+    <div class="flow body" style="height:230px">
+      <div class="st"><b>1</b><p>HTML 做出<br>核心玩法</p></div><div class="ar"></div>
+      <div class="st hl"><b>2</b><p>核心好玩嗎？<br>撐得起整個遊戲嗎？</p></div><div class="ar"></div>
+      <div class="st"><b>3</b><p>好玩：規劃正式版<small>不好玩：換下一個點子</small></p></div>
+    </div>
+    <div class="cols" style="grid-template-columns:1fr 1fr;gap:40px;margin-top:36px">
+      <div class="card"><h3>不要一步到位</h3><p style="margin:0">先驗證，再思考正式版怎麼做（要一步到位，就是花錢用 SOZOPOP）</p></div>
+      <div class="card pk2"><h3>文件也改用 HTML</h3><p style="margin:0">比 Markdown 更好看、AI 又做得快。這份簡報就是 HTML</p></div>
+    </div>
+  </section>
+
+  <!-- 需不需要引擎 -->
+  <section class="slide">
+    <div class="sign"><span>第 5 道</span><h2>你的遊戲，需要遊戲引擎嗎？</h2></div>
+    <div class="cols body" style="grid-template-columns:1fr 1fr;gap:50px">
+      <div class="card">
+        <span class="lab g">可能不需要</span>
+        <h3>2D 橫向動作、輕度遊戲</h3>
+        <p style="font-size:28px">引擎反而拖慢開發：</p>
+        <ul class="feat" style="margin:0">
+          <li>很難同時測兩三種功能</li>
+          <li>一個專案 10～20G，吃好幾 G 記憶體</li>
+          <li>跑起來慢</li>
+        </ul>
+      </div>
+      <div class="card dark">
+        <span class="lab p">需要</span>
+        <h3>3A 類型的遊戲</h3>
+        <ul class="feat" style="margin:0">
+          <li>大量物理運算</li>
+          <li>重度模型渲染</li>
+          <li>要發揮整台電腦的效能</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unity 的優勢 -->
+  <section class="slide" style="display:flex;flex-direction:column;justify-content:center;padding-top:120px">
+    <p class="kick">在 Unity 班講這個好像有點怪，但是——</p>
+    <p class="quote">會 Unity 仍然是<em>優勢</em>，<br>只是會越來越小。</p>
+    <span class="uline"></span>
+    <p class="soft" style="font-size:36px">技術面上，用哪個引擎都不會是問題。去探索吧。</p>
+  </section>
+
+  <!-- ===== 結尾 ===== -->
+
+  <!-- 塔防 -->
+  <section class="slide">
+    <div class="cols" style="grid-template-columns:1.3fr 1fr">
+      <div>
+        <h2 style="font-size:64px">水晶守衛：幫同學測一款塔防</h2>
+        <span class="uline"></span>
+        <div class="frame"><video src="塔防遊戲.mp4" controls muted loop playsinline preload="metadata" data-auto></video></div>
+      </div>
+      <div style="padding-top:20px">
+        <p class="soft" style="font-size:28px">開發者 劉泓逸（UMVR 同學）<br>人生第一款準備上架的遊戲，有意見也可以私訊我轉達</p>
+        <div class="item"><div class="qr" data-url="https://groups.google.com/g/towerdefence2dtest"></div><div><p>1. 加入測試群組</p><small>groups.google.com/g/towerdefence2dtest</small></div></div>
+        <div class="item"><div class="qr" data-url="https://play.google.com/apps/testing/com.imaginaryforge.crystalkeepers"></div><div><p>2. 下載測試版本</p><small>play.google.com/apps/testing/<br>com.imaginaryforge.crystalkeepers</small></div></div>
+        <div class="item"><div class="qr" data-url="https://forms.gle/E33NsuS7A17M2Hst5"></div><div><p>3. 填寫意見回饋</p><small>forms.gle/E33NsuS7A17M2Hst5</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 謝謝 -->
+  <section class="slide cover">
+    <div>
+      <p class="kick">以上是今天的分享</p>
+      <h1>謝謝大家</h1>
+      <span class="uline"></span>
+      <p style="font-size:38px">有任何疑問、求職上的問題，<br>之後都歡迎寫信給我。</p>
+      <p class="who"><b>許育誠</b>　UMVR07 ／ 中華網龍 吞食團隊</p>
+    </div>
+    <div class="badge">
+      <svg viewBox="0 0 820 760" aria-hidden="true">
+        <circle cx="410" cy="380" r="370" fill="#6C5544"/>
+        <path d="M60 520 Q410 440 770 520 A370 370 0 0 1 50 520Z" fill="#F4F0EA"/>
+        <path d="M120 560 Q410 500 700 560" stroke="#DDD2C6" stroke-width="6" fill="none" stroke-dasharray="26 20"/>
+        <g fill="#F4F0EA" opacity=".6"><circle cx="230" cy="190" r="8"/><circle cx="560" cy="150" r="6"/><circle cx="640" cy="300" r="7"/><circle cx="170" cy="360" r="5"/><circle cx="410" cy="110" r="5"/></g>
+        <image href="styles/assets/polar-bear.svg" x="170" y="110" width="480" height="576"/>
+      </svg>
+    </div>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="styles/deck.js"></script>
+</body>
+</html>

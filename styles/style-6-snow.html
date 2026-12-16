@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>風格 6 · 雪地滑雪場</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;900&family=Figtree:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="deck.css">
+<style>
+:root{
+  --snow:#F4F0EA;--mocha:#6C5544;--deep:#3A2A1E;--pink:#E9A9A0;--pinkt:#B4635A;--latte:#9A8071;--line:#E2D9CE;
+  --letterbox:#3A2A1E;
+  --mbody:#F4F0EA;--mshade:#DDD2C6;--ski:#E9A9A0;--ski2:#D48D84;--ink2:#3A2A1E;--shadow:rgba(58,42,30,.3)
+}
+.stage{background:var(--snow);color:var(--deep);font-family:"Noto Sans TC",sans-serif}
+.slide{padding:170px 120px 120px}
+h1{font:900 104px/1.1 "Noto Sans TC",sans-serif;margin:0 0 30px;color:var(--mocha)}
+h2{font:900 76px/1.15 "Noto Sans TC",sans-serif;margin:0;color:var(--mocha)}
+p,li{font-size:34px;line-height:1.6}
+p{margin:0 0 16px}
+.soft{color:var(--latte)}
+.pk{color:var(--pinkt)}
+.cols{display:grid;gap:70px}
+a{color:var(--pinkt)}
+.num{font-family:"Figtree",sans-serif;font-weight:800}
+
+/* 滑雪板斜線 */
+.skis{position:absolute;pointer-events:none}
+.skis i{position:absolute;height:22px;border-radius:11px;background:var(--pink)}
+.skis i+i{background:var(--ski2)}
+.uline{display:block;position:relative;width:220px;height:34px;margin:14px 0 30px}
+.uline::before,.uline::after{content:"";position:absolute;left:0;height:9px;width:200px;border-radius:5px;background:var(--pink);transform:rotate(-4deg)}
+.uline::before{top:6px}
+.uline::after{top:22px;left:20px;background:var(--ski2)}
+
+/* 上方雪道進度 */
+.trail{position:absolute;left:120px;right:120px;top:64px;display:flex;align-items:center;gap:24px;font-size:24px;color:var(--latte);z-index:2}
+.trail .bar{flex:1;height:8px;border-radius:4px;background:repeating-linear-gradient(90deg,var(--line) 0 24px,transparent 24px 36px);position:relative}
+.trail .bar i{position:absolute;left:0;top:0;height:100%;width:calc(var(--prog,0)*100%);background:var(--pink);border-radius:4px;transition:width .6s}
+.trail .bar b{position:absolute;top:50%;left:calc(var(--prog,0)*100%);width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:var(--mocha);border:6px solid var(--pink);transition:left .6s}
+
+/* 頁碼吊牌 */
+.tag{position:absolute;right:120px;bottom:40px;background:var(--mocha);color:var(--snow);font:800 28px "Figtree",sans-serif;padding:8px 22px;border-radius:10px;z-index:2}
+
+/* 雪道指示牌 */
+.sign{display:flex;align-items:center;gap:28px;margin-bottom:8px}
+.sign span{background:var(--mocha);color:var(--snow);font:900 30px "Noto Sans TC",sans-serif;padding:14px 26px;border-radius:14px;position:relative;flex:none}
+.sign span::after{content:"";position:absolute;left:50%;bottom:-36px;width:10px;height:36px;margin-left:-5px;background:var(--latte)}
+
+/* 封面 */
+.cover{display:grid;grid-template-columns:1fr 820px;align-items:center;gap:40px;padding-top:100px}
+.who{font-size:36px;color:var(--latte)}
+.who b{color:var(--deep)}
+.badge svg{width:100%;display:block}
+
+/* 議程 */
+.runs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:30px;margin-top:20px}
+.run{border-top:10px solid var(--mocha);padding-top:24px}
+.run:first-child{border-color:var(--pink)}
+.run b{display:block;font:800 72px/1 "Figtree",sans-serif;color:var(--pinkt);margin-bottom:16px}
+.run h3{font:900 38px/1.3 "Noto Sans TC",sans-serif;margin:0 0 12px;color:var(--deep)}
+.run p{font-size:24px;color:var(--latte)}
+
+/* 業配 */
+.feat{list-style:none;padding:0;margin:20px 0 36px}
+.feat li{padding:8px 0 8px 56px;position:relative}
+.feat li::before{content:"";position:absolute;left:0;top:28px;width:34px;height:9px;border-radius:5px;background:var(--pink);box-shadow:8px 13px 0 var(--ski2);transform:rotate(-8deg)}
+.phone{background:#fff;border:12px solid var(--mocha);border-radius:50px;height:690px;display:flex;flex-direction:column;gap:20px;padding-bottom:22px;overflow:hidden}
+.ph-top{background:var(--mocha);color:var(--snow);font-size:26px;padding:14px 26px}
+.msg{max-width:80%;font-size:25px;padding:12px 18px;margin:0 22px;border-radius:20px}
+.them{background:var(--snow);align-self:flex-start}
+.me{background:var(--pink);align-self:flex-end}
+.sys{align-self:center;font-size:19px;color:var(--latte)}
+.note{font-size:18px;color:var(--latte);text-align:center;margin-top:auto}
+.btn{display:inline-block;background:var(--mocha);color:var(--snow);border-radius:99px;padding:14px 32px;font:800 30px "Figtree",sans-serif;text-decoration:none}
+
+/* 影片、截圖 */
+.frame{border-radius:28px;overflow:hidden;background:#000;box-shadow:16px 16px 0 var(--pink)}
+.stat{display:grid;gap:20px;margin-top:10px}
+.stat div{border-left:10px solid var(--pink);padding:6px 0 6px 26px}
+.stat b{display:block;font:800 60px/1.15 "Figtree","Noto Sans TC",sans-serif;color:var(--mocha)}
+.stat span{font-size:26px;color:var(--latte)}
+
+/* 調數值 */
+.steps{display:flex;gap:18px;align-items:center;margin:30px 0 0}
+.steps button{font:800 40px "Figtree",sans-serif;min-width:120px;height:96px;border-radius:20px;border:4px solid var(--mocha);background:#fff;color:var(--mocha)}
+.steps button.on{background:var(--mocha);color:var(--snow)}
+.steps button.meh{border-style:dashed;border-color:var(--latte);color:var(--latte)}
+.steps i{font-style:normal;font-size:34px;color:var(--latte)}
+.tune .lane{height:250px;margin-top:30px;background:linear-gradient(var(--mocha) 0 78%,var(--snow) 78%);border:4px solid var(--mocha);border-radius:30px}
+.tune .runner{bottom:22px}
+.tune .runner svg{width:210px;display:block}
+
+/* 塔防 */
+.item{display:grid;grid-template-columns:160px 1fr;gap:26px;align-items:center;border-top:4px solid var(--line);padding:16px 0}
+.item .qr{border-radius:12px;overflow:hidden;border:4px solid var(--mocha)}
+.item p{margin:0;font-weight:900}
+.item small{font-size:21px;color:var(--latte);word-break:break-all}
+</style>
+</head>
+<body>
+<!-- 原創麋鹿（參考衣服圖案重新繪製） -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="moose" viewBox="0 -12 220 182">
+      <ellipse cx="105" cy="160" rx="96" ry="7" style="fill:var(--shadow)"/>
+      <path d="M6 136 H158 Q176 136 180 124 L185 126 Q181 145 158 145 H6 Q0 140 6 136Z" style="fill:var(--ski2)"/>
+      <rect x="52" y="95" width="11" height="44" rx="4" style="fill:var(--mshade)"/>
+      <rect x="122" y="95" width="11" height="44" rx="4" style="fill:var(--mshade)"/>
+      <path d="M40 78 Q40 56 64 54 L128 52 Q150 52 152 74 L150 100 Q148 110 136 110 L56 110 Q42 110 40 98Z" style="fill:var(--mbody)"/>
+      <path d="M41 94 Q44 110 56 110 L136 110 Q148 110 150 97 Q100 104 41 94Z" style="fill:var(--mshade)"/>
+      <rect x="66" y="98" width="12" height="47" rx="4" style="fill:var(--mbody)"/>
+      <rect x="136" y="98" width="12" height="47" rx="4" style="fill:var(--mbody)"/>
+      <path d="M20 146 H178 Q196 146 200 134 L205 136 Q201 155 178 155 H20 Q13 150 20 146Z" style="fill:var(--ski)"/>
+      <path d="M124 60 L148 30 L170 38 L154 84 Z" style="fill:var(--mbody)"/>
+      <path d="M156 26 C150 18 142 15 134 15 C128 14 124 10 122 3 L128 5 L130 -2 L135 5 L139 -3 L143 5 L148 -1 L151 8 L157 6 L159 18 Z" style="fill:var(--mshade)"/>
+      <path d="M146 34 Q156 22 172 26 L196 40 Q204 48 198 56 Q192 60 182 58 L166 54 Q150 50 146 40Z" style="fill:var(--mbody)"/>
+      <path d="M163 27 C165 17 171 12 179 10 L181 1 L185 8 L190 0 L193 8 L199 4 L197 13 L204 13 C198 22 184 27 169 31Z" style="fill:var(--mbody)"/>
+      <path d="M150 30 Q140 22 135 28 Q141 35 153 37Z" style="fill:var(--mshade)"/>
+      <path d="M168 54 Q171 66 165 71 Q160 62 162 54Z" style="fill:var(--mshade)"/>
+      <ellipse cx="197" cy="50" rx="4" ry="3" style="fill:var(--ink2)"/>
+      <circle cx="173" cy="37" r="3.2" style="fill:var(--ink2)"/>
+      <path d="M134 66 Q118 74 102 86 L111 88 Q125 79 139 72Z" style="fill:var(--ski2)"/>
+      <path d="M133 60 Q110 50 86 58 Q95 62 91 71 Q112 64 136 68Z" style="fill:var(--ski)"/>
+      <path d="M128 56 Q146 68 161 58 L165 69 Q146 80 126 66Z" style="fill:var(--ski)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="stage">
+  <div class="skis" style="left:-120px;bottom:-60px;width:560px;height:300px;transform:rotate(-24deg)"><i style="left:0;top:120px;width:520px"></i><i style="left:60px;top:170px;width:520px"></i></div>
+  <div class="trail">雪道<span class="bar"><i></i><b></b></span><span data-count>1 / 7</span></div>
+  <div class="tag">P.<span data-now>1</span></div>
+
+  <!-- 1 封面 -->
+  <section class="slide cover">
+    <div>
+      <p class="pk" style="font-size:30px;font-weight:500">UMVR 職涯分享・2026.12.18</p>
+      <h1>AI 時代，<br>遊戲程式設計師<br>在做什麼？</h1>
+      <span class="uline"></span>
+      <p class="who"><b>許育誠</b>　UMVR07 ／ 中華網龍 吞食團隊</p>
+    </div>
+    <div class="badge">
+      <svg viewBox="0 0 820 760" aria-label="戴著粉色圍巾滑雪的麋鹿">
+        <circle cx="410" cy="380" r="370" fill="#6C5544"/>
+        <path d="M60 520 Q410 440 770 520 A370 370 0 0 1 50 520Z" fill="#F4F0EA"/>
+        <path d="M120 560 Q410 500 700 560" stroke="#DDD2C6" stroke-width="6" fill="none" stroke-dasharray="26 20"/>
+        <g fill="#F4F0EA" opacity=".6"><circle cx="230" cy="190" r="8"/><circle cx="560" cy="150" r="6"/><circle cx="640" cy="300" r="7"/><circle cx="170" cy="360" r="5"/><circle cx="410" cy="110" r="5"/></g>
+        <svg x="90" y="150" width="640" height="530" viewBox="0 -12 220 182"><use href="#moose"/></svg>
+      </svg>
+    </div>
+  </section>
+
+  <!-- 2 議程 -->
+  <section class="slide">
+    <h2>今天的五條雪道</h2>
+    <span class="uline"></span>
+    <div class="runs">
+      <div class="run"><b>1</b><h3>AI 發展到哪裡</h3><p>黎曼猜想、Astra 6.3、SOZOPOP</p></div>
+      <div class="run"><b>2</b><h3>我平常怎麼用 AI</h3><p>Orca、全 AI 化營運、分工變模糊</p></div>
+      <div class="run"><b>3</b><h3>求職：現在要會什麼</h3><p>Agent、LLM API、RAG</p></div>
+      <div class="run"><b>4</b><h3>跟 AI 合作的技巧</h3><p>Git、Context Rot、問對問題</p></div>
+      <div class="run"><b>5</b><h3>用 AI 做遊戲</h3><p>設計、HTML 原型、要不要引擎</p></div>
+    </div>
+  </section>
+
+  <!-- 3 夢語時光 -->
+  <section class="slide">
+    <div class="cols" style="grid-template-columns:1fr 500px;align-items:center">
+      <div>
+        <p class="pk" style="font-size:30px;font-weight:500">小小業配</p>
+        <h2 style="font-size:100px">夢語時光</h2>
+        <span class="uline"></span>
+        <p>跟你喜歡的角色聊天，就像在 LINE 上跟同學說話。</p>
+        <ul class="feat">
+          <li>沒有喜歡的角色？自己捏一個</li>
+          <li>把角色拉進同一個群組玩狼人殺</li>
+          <li>自訂世界規則：荒島求生、男子宿舍日常</li>
+        </ul>
+        <a class="btn" href="https://t2d.walkfun.net/" target="_blank" rel="noopener">t2d.walkfun.net ↗</a>
+      </div>
+      <div class="phone">
+        <div class="ph-top">學長 ・ 線上</div>
+        <div class="msg them">今天的作業寫完了嗎？</div>
+        <div class="msg me">還沒⋯⋯可以幫我看一下 bug 嗎</div>
+        <div class="msg them">拿來，我看看。</div>
+        <div class="msg sys">「狼人殺之夜」已建立・4 位角色加入</div>
+        <div class="note">示意畫面</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Astra 6.3 -->
+  <section class="slide">
+    <div class="sign"><span>第 1 道</span><h2 style="font-size:60px">AI 發展到哪裡</h2></div>
+    <div class="cols" style="grid-template-columns:1.6fr 1fr;margin-top:60px">
+      <div class="frame yt" data-id="ElvuVhPBqFM"><img alt="GPT Astra 6.3 生成的遊戲場景"><span class="play">▶</span><a class="ytlink" href="https://www.youtube.com/watch?v=ElvuVhPBqFM" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
+      <div>
+        <h2 style="font-size:56px;color:var(--deep)">GPT Astra 6.3：一句提示詞，跑出 3A 場景</h2>
+        <div class="stat" style="margin-top:30px">
+          <div><b>0</b><span>人工建模</span></div>
+          <div><b>約 US$200</b><span>每月額度</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Orca -->
+  <section class="slide">
+    <div class="sign"><span>第 2 道</span><h2 style="font-size:60px">我平常怎麼用 AI</h2></div>
+    <div class="cols" style="grid-template-columns:1.75fr 1fr;margin-top:60px">
+      <div class="frame" style="background:#fff;border:4px solid var(--mocha)"><img class="shot" src="../orca-screenshot-1.png" alt="Orca 介面"></div>
+      <div>
+        <h2 style="font-size:56px;color:var(--deep)">我平常工作的樣子</h2>
+        <ul class="feat">
+          <li>GPT、Claude 整合在同一個介面</li>
+          <li>同時指揮好幾個 Agent</li>
+          <li>分支衝突？按一下 <b class="pk">Resolve</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 兩倍調數值 -->
+  <section class="slide">
+    <div class="sign"><span>第 5 道</span><h2 style="font-size:60px">調數值，用兩倍來調</h2></div>
+    <p class="soft" style="margin-top:50px">1.1、1.2 根本感覺不出差別。直接 ×2，太過了再取中間。（《遊戲設計的藝術》）</p>
+    <div class="tune" data-tune>
+      <div class="steps">
+        <button data-v="1" class="on">1</button><i>→</i>
+        <button data-v="1.1" class="meh">1.1</button><i>✗</i>
+        <button data-v="2">2</button><i>→</i>
+        <button data-v="4">4</button><i>→</i>
+        <button data-v="2.5">2.5</button>
+        <span style="margin-left:auto;font-size:32px;color:var(--latte)">速度 <b class="tv num" style="font-size:72px;color:var(--mocha)">1</b></span>
+      </div>
+      <div class="lane"><div class="runner"><svg viewBox="0 -12 220 182"><use href="#moose"/></svg></div></div>
+    </div>
+  </section>
+
+  <!-- 7 塔防 -->
+  <section class="slide">
+    <div class="cols" style="grid-template-columns:1.3fr 1fr">
+      <div>
+        <h2 style="font-size:64px">水晶守衛：幫同學測一款塔防</h2>
+        <span class="uline"></span>
+        <div class="frame"><video src="../塔防遊戲.mp4" controls muted loop playsinline preload="metadata" data-auto></video></div>
+      </div>
+      <div style="padding-top:20px">
+        <p class="soft" style="font-size:28px">開發者 劉泓逸（UMVR 同學）<br>人生第一款準備上架的遊戲</p>
+        <div class="item"><div class="qr" data-url="https://groups.google.com/g/towerdefence2dtest"></div><div><p>1. 加入測試群組</p><small>groups.google.com/g/towerdefence2dtest</small></div></div>
+        <div class="item"><div class="qr" data-url="https://play.google.com/apps/testing/com.imaginaryforge.crystalkeepers"></div><div><p>2. 下載測試版本</p><small>Google Play 封閉測試</small></div></div>
+        <div class="item"><div class="qr" data-url="https://forms.gle/E33NsuS7A17M2Hst5"></div><div><p>3. 填寫意見回饋</p><small>forms.gle/E33NsuS7A17M2Hst5</small></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>
