@@ -428,12 +428,11 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
   <section class="slide">
     <div class="sign"><span>第 2 道</span><h2>試驗中：讓舊遊戲全 AI 化營運</h2></div>
     <div class="flow" style="margin-top:80px;height:290px">
-      <div class="st"><b>企劃／營運</b><p>想到新玩法、<br>要調整</p></div><div class="ar"></div>
+      <div class="st"><b>企劃／營運</b><p>新增功能<br>調整數值</p></div><div class="ar"></div>
       <div class="st"><b>直接跟 AI 說</b><p>描述需求</p></div><div class="ar"></div>
-      <div class="st hl"><b>AI</b><p>改程式碼、<br>改數值</p></div><div class="ar"></div>
-      <div class="st hl"><b>AI</b><p>打包、部署、<br>上線</p></div>
+      <div class="st hl"><b>AI</b><p>修改程式碼<br>修改數值</p></div><div class="ar"></div>
+      <div class="st hl"><b>AI</b><p>部署<br>上線</p></div>
     </div>
-    <p class="soft" style="margin-top:30px;text-align:right">不用再有人手動建置遊戲、把檔案丟來丟去。</p>
   </section>
 
   <!-- 分工變模糊 -->
@@ -451,7 +450,6 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
         <ul class="feat"><li>營運活動有什麼意見？</li><li>什麼新功能能吸引玩家？</li></ul>
       </div>
     </div>
-    <p style="margin-top:50px;font-size:36px;font-weight:500">遊戲程式這個職位，已經在被要求改變了。</p>
   </section>
 
   <!-- ===== 第 3 道 ===== -->
@@ -499,11 +497,17 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
     <div class="sign"><span>第 3 道</span><h2>關鍵字：RAG ＋ 向量資料庫</h2></div>
     <div class="cols body" style="grid-template-columns:1fr 1fr;gap:50px">
       <div>
-        <p style="font-size:30px"><b>向量資料庫</b>：把文字轉成一串數字，意思相近的句子，數字也靠得近。</p>
-        <p style="font-size:30px"><b>RAG</b>：AI 回答前，先去資料庫找相關資料，連同問題一起交給 AI。</p>
-        <div class="card" style="margin-top:30px;padding:26px 32px">
-          <p class="soft" style="font-size:24px;margin-bottom:6px">為什麼不把資料全部塞進去？</p>
-          <p style="margin:0;font-size:30px;font-weight:500">塞不下、又貴又慢，還會造成上下文污染</p>
+        <div style="padding-left:28px;border-left:6px solid var(--pink)">
+          <p style="margin:0 0 10px;font:800 34px/1.2 'Figtree','Noto Sans TC',sans-serif;color:var(--pinkt)">向量資料庫</p>
+          <p style="margin:0;font-size:30px">把文字轉成一串數字，意思相近的句子，數字也靠得近。</p>
+        </div>
+        <div style="margin-top:44px;padding-left:28px;border-left:6px solid var(--pink)">
+          <p style="margin:0 0 10px;font:800 34px/1.2 'Figtree','Noto Sans TC',sans-serif;color:var(--pinkt)">RAG</p>
+          <p style="margin:0;font-size:30px">問題送進 LLM 之前，先去資料庫找出相關資料，再連同問題一起交給 LLM。</p>
+        </div>
+        <div style="margin-top:56px;padding-top:32px;border-top:2px solid var(--line)">
+          <p class="soft" style="margin:0 0 8px;font-size:26px">為什麼不把資料全部塞進去？</p>
+          <p style="margin:0;font-size:32px;font-weight:600;color:var(--deep)">塞不下、又貴又慢，還會造成上下文污染</p>
         </div>
       </div>
       <div class="flow v">
@@ -594,7 +598,7 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
 
   <!-- Context Rot -->
   <section class="slide">
-    <div class="sign"><span>第 4 道</span><h2>Context Rot：上下文污染</h2></div>
+    <div class="sign"><span>第 4 道</span><h2>上下文污染（Context Rot）</h2></div>
     <p class="body" style="font-size:34px">每個 Session 有上下文額度，常見 <b class="num">200K</b> 或 <b class="num">1M</b> token。塞越多，新請求越容易被淹沒。</p>
     <div class="ctx" style="margin-top:30px">
       <div style="flex:3">任務 A</div><div style="flex:3">任務 B</div><div style="flex:2">試了 3 次還沒修好</div><div style="flex:3">任務 C</div><div class="new" style="flex:1.2">新請求</div><div class="free" style="flex:1.5">剩下</div>
