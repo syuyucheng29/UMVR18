@@ -190,12 +190,42 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
 .item small{font-size:22px;color:var(--latte);word-break:break-all}
 
 /* 書 */
-.book{width:380px;height:500px;background:var(--mocha);border-radius:10px 24px 24px 10px;position:relative;box-shadow:16px 16px 0 var(--pink);color:var(--snow);padding:60px 46px 0 70px}
-.book::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:10px;background:var(--deep);opacity:.35}
-.book b{display:block;font:900 54px/1.25 "Noto Sans TC",sans-serif}
-.book small{display:block;font:800 24px "Figtree",sans-serif;color:var(--pink);margin-top:20px;letter-spacing:.04em}
-.book .lens{position:absolute;right:46px;bottom:56px;width:130px;height:130px;border-radius:50%;border:12px solid var(--snow)}
-.book .lens::after{content:"";position:absolute;right:-46px;bottom:-30px;width:60px;height:16px;border-radius:8px;background:var(--snow);transform:rotate(40deg)}
+.book-cover{display:block;height:500px;width:auto;border-radius:8px;box-shadow:16px 16px 0 var(--pink)}
+.uk{padding-top:120px}
+.uk-intro{display:flex;align-items:baseline;gap:30px;margin:36px 0 18px}
+.uk-link{flex:none;font:800 26px "Figtree",sans-serif;color:var(--pinkt)}
+.uk-intro p{font-size:24px;line-height:1.5;color:var(--latte);margin:0}
+.uk-phase{margin-bottom:12px}
+.uk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.uk-card{background:#fff;border-left:10px solid var(--pink);border-radius:16px;padding:16px 20px}
+.uk-card h4{font:800 24px "Figtree",sans-serif;color:var(--mocha);margin:0 0 6px}
+.uk-card p{font-size:21px;line-height:1.5;margin:0}
+.uk-cols{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:70px;align-items:start}
+.uk-cols .uk-card{padding:28px 34px;margin-bottom:24px}
+.uk-cols .uk-card h4{font-size:32px;margin-bottom:10px}
+.uk-cols .uk-card p{font-size:30px;line-height:1.6}
+.uk-cont{font-size:40px;color:var(--latte)}
+.bk .book-cover{height:auto;width:300px}
+.bk-card{padding:26px 30px}
+.bk-card ul,.bk-card ol{margin:0;padding-left:1.3em}
+.bk-card li{font-size:23px;line-height:1.5;margin:0 0 4px}
+.bk-src{display:block;font:600 18px "Figtree",sans-serif;margin:0 0 12px;word-break:break-all}
+.bk-card .bk-ex-h{font-size:23px;font-weight:900;color:var(--mocha);margin:12px 0 4px}
+.bk-ex li{color:var(--latte)}
+.td{padding-top:120px}
+.td-head{display:flex;align-items:baseline;gap:36px;margin-bottom:34px}
+.td-head h2{font-size:64px}
+.td-head p{font-size:30px;margin:0}
+.td-grid{display:grid;grid-template-columns:1fr 370px;gap:50px;align-items:center}
+.td-grid video{display:block;width:100%;height:auto}
+.td-links .item{grid-template-columns:120px 1fr;gap:18px;padding:12px 0}
+.td-links .item:first-child{border-top:0}
+.td-links .item p{font-size:26px}
+.td-links .item small{font-size:15px;line-height:1.4;display:block}
+.td-links .copy{white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:10px;border-radius:8px;transition:color .15s}
+.td-links .copy::after{content:"⧉";font-size:20px;color:var(--latte);transition:color .15s}
+.td-links .copy:hover,.td-links .copy:focus-visible{color:var(--pinkt);outline:none}
+.td-links .copy:hover::after,.td-links .copy:focus-visible::after{color:var(--pinkt)}
 </style>
 </head>
 <body>
@@ -349,33 +379,28 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
   <section class="slide" style="display:flex;flex-direction:column;justify-content:center;padding-top:120px">
     <p class="quote">日常工作情況</p>
     <span class="uline"></span>
-    <p class="soft" style="font-size:38px">去脈絡化的說法：我想和你一樣，就是請 AI 做事 (´,_ゝ`)</p>
+    <p class="soft" style="font-size:38px">應該和你一樣，就是請 AI 做事 (´,_ゝ`)</p>
   </section>
 
   <!-- ===== 第 2 道 ===== -->
 
-  <!-- Unity MCP -->
+  <!-- 日常 -->
   <section class="slide">
-    <div class="sign"><span>第 2 道</span><h2>Unity MCP</h2></div>
-    <div class="cols body" style="grid-template-columns:1fr 420px;align-items:center">
+    <div class="sign"><span>第 2 道</span><h2>平常的工作，其實很單純</h2></div>
+    <div class="cols body" style="grid-template-columns:1fr 1.5fr;align-items:center">
       <div>
-        <p style="font-size:40px;font-weight:500">讓 Agent 操作 Unity</p>
-        <ul class="feat">
-          <li>幫你建物件</li>
-          <li>改場景</li>
-          <li>跑測試</li>
-        </ul>
-        <div style="border:3px dashed var(--latte);border-radius:20px;padding:18px 26px;margin:6px 0 28px">
-          <span class="lab g" style="margin-bottom:8px">你可以和 Agent 說</span>
-          <p style="font-size:30px;font-weight:500;margin:0">「請使用 Unity MCP 建置 Windows 執行檔版本，直到沒有錯誤為止！」</p>
+        <div class="flow v">
+          <div class="st"><p>好好敘述需求</p></div>
+          <div class="ar"></div>
+          <div class="st"><p>看它跑（跑很久就休息一下）</p></div>
+          <div class="ar"></div>
+          <div class="st"><p>看結果，再提意見</p></div>
         </div>
-        <a class="btn" href="https://github.com/CoplayDev/unity-mcp" target="_blank" rel="noopener">github.com/CoplayDev/unity-mcp ↗</a>
+        <p class="pk" style="font-size:40px;font-weight:900;margin-top:36px">反正就是：用吧。</p>
       </div>
-      <div class="card pk2" style="padding:30px;text-align:center">
-        <div class="qr" data-url="https://github.com/CoplayDev/unity-mcp"></div>
-        <p class="soft" style="font-size:24px;margin:14px 0 0">掃描開啟 GitHub</p>
-      </div>
+      <div class="frame shotf"><img class="shot" src="orca-screenshot-1.png" alt="Orca 介面：這份簡報的製作過程"></div>
     </div>
+    <p class="soft" style="position:absolute;right:120px;bottom:100px;font-size:22px">↑ 這份簡報就是這樣做出來的</p>
   </section>
 
   <!-- Orca -->
@@ -401,55 +426,10 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
     </div>
   </section>
 
-  <!-- Ctrl+G -->
-  <section class="slide">
-    <div class="sign"><span>第 2 道</span><h2>Terminal UI 小技巧：長需求用 Ctrl+G 寫</h2></div>
-    <div class="body">
-      <p style="font-size:36px">在 Claude Code、Codex 的終端機裡打長文很難編輯。</p>
-      <div class="flow" style="margin:30px 0 50px">
-        <div class="st"><b>1</b><p>按 <span class="num">Ctrl+G</span></p></div><div class="ar"></div>
-        <div class="st"><b>2</b><p>在 VS Code 寫好、存檔、關掉</p></div><div class="ar"></div>
-        <div class="st hl"><b>3</b><p>內容回到輸入框，送出</p></div>
-      </div>
-      <div class="cols" style="grid-template-columns:1fr 1.3fr;align-items:stretch">
-        <div class="card">
-          <span class="lab">設定</span>
-          <p class="soft" style="font-size:28px;margin:0 0 10px">把環境變數 VISUAL 或 EDITOR 設成</p>
-          <p class="mono" style="font-size:44px;font-weight:700;color:var(--mocha);margin:0">code --wait</p>
-        </div>
-        <div class="card pk2">
-          <span class="lab p">設定很麻煩嗎？</span>
-          <p style="margin:0 0 14px">可搜尋「Ctrl+G 讓 Claude Code / Codex 使用 VS Code 開啟」查詢該如何設定。</p>
-          <p style="margin:0;font-weight:700">那當然是和 Agent 說：你想要 Ctrl+G 用 VS Code 開啟輸入框！</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 日常 -->
-  <section class="slide">
-    <div class="sign"><span>第 2 道</span><h2>平常的工作，其實很單純</h2></div>
-    <div class="cols body" style="grid-template-columns:1fr 1.5fr;align-items:center">
-      <div>
-        <div class="flow v">
-          <div class="st"><p>好好敘述需求</p></div>
-          <div class="ar"></div>
-          <div class="st"><p>看它跑（跑很久就休息一下）</p></div>
-          <div class="ar"></div>
-          <div class="st"><p>看結果，再提意見</p></div>
-        </div>
-        <p class="pk" style="font-size:40px;font-weight:900;margin-top:36px">反正就是：用吧。</p>
-      </div>
-      <div class="frame shotf"><img class="shot" src="orca-screenshot-1.png" alt="Orca 介面：這份簡報的製作過程"></div>
-    </div>
-    <p class="soft" style="position:absolute;right:120px;bottom:100px;font-size:22px">↑ 這份簡報就是這樣做出來的</p>
-  </section>
-
   <!-- 全 AI 化營運 -->
   <section class="slide">
     <div class="sign"><span>第 2 道</span><h2>試驗中：讓舊遊戲全 AI 化營運</h2></div>
-    <p class="body" style="font-size:40px">已上線、維護人力少的遊戲（例如吞食天地）：</p>
-    <div class="flow" style="margin-top:40px;height:290px">
+    <div class="flow" style="margin-top:80px;height:290px">
       <div class="st"><b>企劃／營運</b><p>想到新玩法、<br>要調整</p></div><div class="ar"></div>
       <div class="st"><b>直接跟 AI 說</b><p>描述需求</p></div><div class="ar"></div>
       <div class="st hl"><b>AI</b><p>改程式碼、<br>改數值</p></div><div class="ar"></div>
@@ -491,7 +471,7 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
       <div class="card pk2">
         <span class="lab">公司會非常有興趣</span>
         <h3 style="font-size:64px">會用 API 串接 LLM</h3>
-        <p style="margin:0">有能力做出像 ChatGPT 這樣的服務</p>
+        <p style="margin:0">例如能聊天能分享遊戲情報的 NPC</p>
       </div>
     </div>
   </section>
@@ -538,30 +518,69 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
     </div>
   </section>
 
-  <!-- 作品與報告 -->
-  <section class="slide">
-    <div class="sign"><span>第 3 道</span><h2>還有兩件事</h2></div>
-    <div class="cols body tall" style="grid-template-columns:1fr 1.3fr">
-      <div class="card dark">
-        <span class="lab p">什麼時候都需要</span>
-        <h3 style="font-size:52px">完整的作品</h3>
-      </div>
-      <div class="card pk2">
-        <span class="lab">報告的時候</span>
-        <h3 style="font-size:52px">不要逐字念 AI 寫的稿</h3>
-        <p>最近聽 Python 班報告，大約 <b class="num pk" style="font-size:40px">1/5～1/4</b> 的同學照念。</p>
-        <p style="margin:0">盡量內化成你平常講話的樣子。</p>
-      </div>
-    </div>
-    <p class="soft" style="margin-top:50px">AI 審美疲勞：Gemini 有 Gemini 的味道，Claude 有 Claude 的敘事風格，一聽就知道。</p>
+  <!-- ===== 第 4 道 ===== -->
+
+  <!-- AI 協作技巧 -->
+  <section class="slide" style="display:flex;flex-direction:column;justify-content:center;padding-top:150px">
+    <div class="sign" style="margin-bottom:70px"><span>第 4 道</span><h2>AI 協作技巧</h2></div>
+    <p class="kick">提升 Token 的 CP 值！</p>
+    <p class="quote">從順手的小工具，<br>到<em>換個方式</em>想問題。</p>
+    <span class="uline"></span>
   </section>
 
-  <!-- ===== 第 4 道 ===== -->
+  <!-- Ctrl+G -->
+  <section class="slide">
+    <div class="sign"><span>第 2 道</span><h2>Terminal UI 小技巧：長需求用 Ctrl+G 寫</h2></div>
+    <div class="body">
+      <p style="font-size:36px">在 Claude Code、Codex 的終端機裡打長文很難編輯。</p>
+      <div class="flow" style="margin:30px 0 50px">
+        <div class="st"><b>1</b><p>按 <span class="num">Ctrl+G</span></p></div><div class="ar"></div>
+        <div class="st"><b>2</b><p>在 VS Code 寫好、存檔、關掉</p></div><div class="ar"></div>
+        <div class="st hl"><b>3</b><p>內容回到輸入框，送出</p></div>
+      </div>
+      <div class="cols" style="grid-template-columns:1fr 1.3fr;align-items:stretch">
+        <div class="card">
+          <span class="lab">設定</span>
+          <p class="soft" style="font-size:28px;margin:0 0 10px">把環境變數 VISUAL 或 EDITOR 設成</p>
+          <p class="mono" style="font-size:44px;font-weight:700;color:var(--mocha);margin:0">code --wait</p>
+        </div>
+        <div class="card pk2">
+          <span class="lab p">設定很麻煩嗎？</span>
+          <p style="margin:0 0 14px">可搜尋「Ctrl+G 讓 Claude Code / Codex 使用 VS Code 開啟」查詢該如何設定。</p>
+          <p style="margin:0;font-weight:700">那當然是和 Agent 說：你想要 Ctrl+G 用 VS Code 開啟輸入框！</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Unity MCP -->
+  <section class="slide">
+    <div class="sign"><span>第 2 道</span><h2>Unity MCP</h2></div>
+    <div class="cols body" style="grid-template-columns:1fr 420px;align-items:center">
+      <div>
+        <p style="font-size:40px;font-weight:500">讓 Agent 操作 Unity</p>
+        <ul class="feat">
+          <li>幫你建物件</li>
+          <li>改場景</li>
+          <li>跑測試</li>
+        </ul>
+        <div style="border:3px dashed var(--latte);border-radius:20px;padding:18px 26px;margin:6px 0 28px">
+          <span class="lab g" style="margin-bottom:8px">你可以和 Agent 說</span>
+          <p style="font-size:30px;font-weight:500;margin:0">「請使用 Unity MCP 建置 Windows 執行檔版本，直到沒有錯誤為止！」</p>
+        </div>
+        <a class="btn" href="https://github.com/CoplayDev/unity-mcp" target="_blank" rel="noopener">github.com/CoplayDev/unity-mcp ↗</a>
+      </div>
+      <div class="card pk2" style="padding:30px;text-align:center">
+        <div class="qr" data-url="https://github.com/CoplayDev/unity-mcp"></div>
+        <p class="soft" style="font-size:24px;margin:14px 0 0">掃描開啟 GitHub</p>
+      </div>
+    </div>
+  </section>
 
   <!-- Git -->
   <section class="slide">
     <div class="sign"><span>第 4 道</span><h2>做完一批，就用 Git 存檔</h2></div>
-    <div class="body" style="position:relative;height:300px;margin-top:180px">
+    <div class="body" style="position:relative;height:300px;margin-top:100px">
       <div class="tl" style="margin:0">
         <div class="ln"></div>
         <div class="seg" style="left:0;width:72%"></div>
@@ -571,7 +590,8 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
         <div class="dot x" style="left:88%"></div><div class="cap up pk" style="left:88%;font-weight:900">AI 改壞了！</div><div class="cap dn" style="left:88%">退回上一個存檔</div>
       </div>
     </div>
-    <p style="font-size:40px;margin-top:60px">需求越大，AI 一次改的東西越多。存好每個階段，要回退才不痛苦。</p>
+    <p style="font-size:40px;margin-top:40px">需求越大，AI 一次改的東西越多。存好每個階段，要回退才不痛苦。</p>
+    <p class="pk" style="font-size:40px;font-weight:900;margin:0">出現衝突就叫 Agent 修！</p>
   </section>
 
   <!-- Context Rot -->
@@ -652,26 +672,45 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
     </div>
   </section>
 
-  <!-- 讓它教你 -->
-  <section class="slide">
-    <div class="sign"><span>第 4 道</span><h2>讓它教你，也讓它一次給多個方案</h2></div>
-    <div class="cols body" style="grid-template-columns:1fr 1fr;gap:50px;margin-top:120px">
+  <!-- Unknowns 1/2 -->
+  <section class="slide uk">
+    <div class="sign"><span>第 4 道</span><h2>Unknowns</h2></div>
+    <div class="uk-intro">
+      <a class="uk-link" href="https://thariqs.github.io/html-effectiveness/unknowns/" target="_blank" rel="noopener">thariqs.github.io/html-effectiveness/unknowns/ ↗</a>
+      <p>如何探索：已知的已知（會寫的功能）、已知的未知（不懂的調色）、未知的已知（專案裡早有的工具）、未知的未知（沒想過的風險）</p>
+    </div>
+    <span class="lab uk-phase">Pre-implementation</span>
+    <div class="uk-grid">
+        <div class="uk-card"><h4>Blindspot pass</h4><p>我正在為 Acme 添加一個新的 SSO 身份驗證提供程序，但我從未接觸過身份驗證模組。請幫我檢查程式碼庫中這部分我未知的部分，逐一解釋，並告訴我如何更好地引導您進行實現。</p></div>
+        <div class="uk-card"><h4>Teach me my unknowns</h4><p>我不知道什麼是調色，但我需要為 Acme 的發布影片調色。請教我調色，讓我能夠理解那些我不懂的概念，並且能夠用專業的詞彙來解釋。</p></div>
+        <div class="uk-card"><h4>Four design directions</h4><p>我想要一個 Acme 的審核隊列控制面板，但我對視覺設計一竅不通，也不知道能做到什麼程度。請幫我做一個包含 4 個截然不同的設計方向的 HTML 頁面，以便我可以根據需要進行調整。</p></div>
+        <div class="uk-card"><h4>Mock before you wire</h4><p>在進行任何連接之前，請建立一個 HTML 文件，用虛假資料模擬 Acme 的新幀註釋工具列。我希望在你接觸真正的應用程式之前，就能對佈局做出反應。</p></div>
+        <div class="uk-card"><h4>Brainstorm the intervention</h4><p>我遇到的問題是：Acme 的用戶在完成註冊後流失率很高。請搜尋程式碼庫，並集思廣益，列出 10 個我們可以進行幹預的地方，從成本最低到最具挑戰性不等。我會告訴你哪些地方最有效。</p></div>
+        <div class="uk-card"><h4>The interview</h4><p>請就標註導出功能中仍存在疑問的地方，一次問我一個問題。優先回答那些我的答案會改變系統架構的問題。</p></div>
+        <div class="uk-card"><h4>Point at a reference</h4><p>vendor/rate-limiter 目錄下的這個 Rust crate 實現了我想要的退避行為。請閱讀它，並在我們的 TypeScript API 用戶端中重新實現相同的語義——但首先請給我一份語義映射，以便我確認你理解了它。</p></div>
+        <div class="uk-card"><h4>The tweakable plan</h4><p>請寫一個將註解匯出為 HTML 的實作方案，但首先要先明確我最有可能修改的部分：資料模型變更、新的類型介面以及任何面向使用者的內容。把技術性的重構工作放在最後──我相信你這部分做得好。</p></div>
+    </div>
+  </section>
+
+  <!-- Unknowns 2/2 -->
+  <section class="slide uk">
+    <div class="sign"><span>第 4 道</span><h2>Unknowns<small class="uk-cont">（續）</small></h2></div>
+    <div class="uk-cols">
       <div>
-        <span class="lab">不熟的領域</span>
-        <div class="prompt">我並不是專業的程式設計人員，請你提供我<b>四種程式架構</b>，並教我其中的細節。</div>
-        <p class="soft" style="font-size:30px">看到別的做法和影響，還能繼續追問。</p>
+        <span class="lab uk-phase">During implementation</span>
+          <div class="uk-card"><h4>Implementation notes</h4><p>在建立匯出功能時，請保留一份實現說明文件。如果遇到需要偏離計劃的極端情況，請選擇保守的方案，將其記錄在‘偏差’下，然後繼續進行。</p></div>
       </div>
       <div>
-        <span class="lab p">不想來回改</span>
-        <div class="prompt">請你一次製作<b>四種差異很大的介面</b>，供我選取。</div>
-        <p class="soft" style="font-size:30px">不然它會照第一個想法直接做，你不滿意又要教它改。</p>
+        <span class="lab p uk-phase">Post-implementation</span>
+          <div class="uk-card"><h4>The buy-in doc</h4><p>將原型、規範和實現說明打包成一個文檔，我可以把它發到 Slack 上，以便獲得大家對發布註釋導出功能的認可。先進行演示。</p></div>
+          <div class="uk-card"><h4>Quiz me before I merge</h4><p>我希望在合併之前確保我完全理解這次變更的所有細節。請給我一份關於匯出功能差異的 HTML 報告——包括背景資訊、原理說明以及具體做了哪些更改——並在報告底部附上一個我必須通過的測試。</p></div>
       </div>
     </div>
   </section>
 
   <!-- 整套流程問它 -->
   <section class="slide">
-    <div class="sign"><span>第 4 道</span><h2>把整套流程拿去問它</h2></div>
+    <div class="sign"><span>第 4 道</span><h2>試著問沒想過的問題，例如：把整套流程拿去問它</h2></div>
     <p class="soft" style="font-size:30px;margin:60px 0 0">例：把介面設計圖做進 Unity</p>
     <p class="verdict soft" style="margin-top:20px">原本：每一步都自己來</p>
     <div class="flow" style="height:140px">
@@ -698,29 +737,51 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
     <p class="kick">工具這麼強，我們終於可以回到核心</p>
     <p class="quote">你要給玩家<br>什麼樣的<em>體驗</em>？</p>
     <span class="uline"></span>
-    <p class="soft" style="font-size:36px">以前技術門檻把人分成程式和企劃；現在大家都能專注在玩法上。</p>
   </section>
 
   <!-- 遊戲設計的藝術 -->
   <section class="slide">
-    <div class="sign"><span>第 5 道</span><h2>推薦一本書</h2></div>
-    <div class="cols body" style="grid-template-columns:440px 1fr;align-items:center">
-      <div class="book"><b>遊戲設計<br>的藝術</b><small>THE ART OF<br>GAME DESIGN</small><span class="lens"></span></div>
-      <div>
-        <p style="font-size:38px;font-weight:500">不教引擎、不教技術，給你上百個「透鏡」：一組組拿來檢視自己遊戲的問題。</p>
-        <ul class="feat">
-          <li>玩家心理、故事、平衡、介面</li>
-          <li>測試、團隊合作</li>
-          <li>例：玩家通常不想扮演弱勢、骯髒的角色</li>
+    <div class="sign"><span>第 5 道</span><h2>推薦一本書：遊戲設計的藝術</h2></div>
+    <div class="cols body bk" style="grid-template-columns:300px 1fr 1.15fr;gap:44px;margin-top:60px;align-items:start">
+      <img class="book-cover" src="game-design-textbook.png" width="325" height="436" alt="《遊戲設計的藝術》書封">
+      <div class="card bk-card">
+        <span class="lab">如何設計謎題：</span>
+        <ul>
+          <li>謎題目標要淺顯易懂</li>
+          <li>如何解題也要淺顯易懂</li>
+          <li>解題過程給予進步感</li>
+          <li>給予可解決感</li>
+          <li>逐步提升難度</li>
+          <li>有其它完全不同的謎題可供玩家分心休息</li>
+          <li>解題過程的每個進步能夠用在之後的環節 絲絲入扣</li>
+          <li>給予提示機會</li>
+          <li>看答案時會引發體驗</li>
+          <li>避免想不到就沒輒的謎題</li>
         </ul>
-        <p class="pk" style="font-weight:900">技術門檻越低，越是設計能力決定好不好玩。</p>
+      </div>
+      <div class="card pk2 bk-card">
+        <span class="lab p">書中引用到的如何簡介你的遊戲：</span>
+        <a class="bk-src" href="https://www.pentadact.com/2012-03-17-gdc-talk-how-to-explain-your-game-to-an-asshole/" target="_blank" rel="noopener">pentadact.com — How to explain your game to an asshole ↗</a>
+        <ol>
+          <li>立刻說出遊戲的類型</li>
+          <li>說出遊戲最酷最獨特的玩法</li>
+          <li>一句話說明設計的故事或風格</li>
+          <li>舉例最有趣的玩法</li>
+        </ol>
+        <p class="bk-ex-h">例如：</p>
+        <ol class="bk-ex">
+          <li>2D探索遊戲，</li>
+          <li>你可以重新連接遊戲關卡來欺騙玩家，</li>
+          <li>你是拯救間諜的貓神。</li>
+          <li>你可以附身敵人，把他扔到朋友身上，然後把他們倆都推到地雷上，之後再切換回自己的身體，看著他們爆炸。</li>
+        </ol>
       </div>
     </div>
   </section>
 
   <!-- 兩倍調數值 -->
   <section class="slide">
-    <div class="sign"><span>第 5 道</span><h2>調數值，用兩倍來調</h2></div>
+    <div class="sign"><span>第 5 道</span><h2>遊戲設計的藝術<small class="uk-cont">（續）</small>：調數值，用兩倍來調</h2></div>
     <p class="soft" style="margin-top:50px">1.1、1.2 根本感覺不出差別。直接 ×2，太慢再 ×2，太快就取中間。點點看：</p>
     <div class="tune" data-tune>
       <div class="steps">
@@ -733,21 +794,6 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
       </div>
       <div class="lane"><div class="runner"><img src="styles/assets/polar-bear.svg" alt="滑雪的北極熊"></div></div>
     </div>
-  </section>
-
-  <!-- 功能服務核心 -->
-  <section class="slide">
-    <div class="sign"><span>第 5 道</span><h2>每個功能，都在服務核心嗎？</h2></div>
-    <p class="body" style="font-size:34px">如果遊戲的核心是<b class="pk">「恐怖的氣氛」</b>，這些功能哪些會破壞體驗？</p>
-    <div class="chips" style="margin-top:40px">
-      <div class="chip">黑暗中探索</div>
-      <div class="chip">手電筒電量</div>
-      <div class="chip">躲藏、逃跑</div>
-      <div class="chip">解謎找出口</div>
-      <div class="chip off"><s>可愛換裝系統</s></div>
-      <div class="chip off"><s>每日簽到彩帶動畫</s></div>
-    </div>
-    <p class="soft" style="margin-top:40px;font-size:28px">（功能為示意）會影響的，要不要拿掉？</p>
   </section>
 
   <!-- HTML 原型 -->
@@ -790,29 +836,17 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
     </div>
   </section>
 
-  <!-- Unity 的優勢 -->
-  <section class="slide" style="display:flex;flex-direction:column;justify-content:center;padding-top:120px">
-    <p class="kick">在 Unity 班講這個好像有點怪，但是——</p>
-    <p class="quote">會 Unity 仍然是<em>優勢</em>，<br>只是會越來越小。</p>
-    <span class="uline"></span>
-    <p class="soft" style="font-size:36px">技術面上，用哪個引擎都不會是問題。去探索吧。</p>
-  </section>
-
   <!-- ===== 結尾 ===== -->
 
   <!-- 塔防 -->
-  <section class="slide">
-    <div class="cols" style="grid-template-columns:1.3fr 1fr">
-      <div>
-        <h2 style="font-size:64px">水晶守衛：幫同學測一款塔防</h2>
-        <span class="uline"></span>
-        <div class="frame"><video src="塔防遊戲.mp4" controls muted loop playsinline preload="metadata" data-auto></video></div>
-      </div>
-      <div style="padding-top:20px">
-        <p class="soft" style="font-size:28px">開發者 劉泓逸（UMVR 同學）<br>人生第一款準備上架的遊戲，有意見也可以私訊我轉達</p>
-        <div class="item"><div class="qr" data-url="https://groups.google.com/g/towerdefence2dtest"></div><div><p>1. 加入測試群組</p><small>groups.google.com/g/towerdefence2dtest</small></div></div>
-        <div class="item"><div class="qr" data-url="https://play.google.com/apps/testing/com.imaginaryforge.crystalkeepers"></div><div><p>2. 下載測試版本</p><small>play.google.com/apps/testing/<br>com.imaginaryforge.crystalkeepers</small></div></div>
-        <div class="item"><div class="qr" data-url="https://forms.gle/E33NsuS7A17M2Hst5"></div><div><p>3. 填寫意見回饋</p><small>forms.gle/E33NsuS7A17M2Hst5</small></div></div>
+  <section class="slide td">
+    <div class="td-head"><h2>水晶守衛</h2><p class="soft">開發者 劉泓逸</p></div>
+    <div class="td-grid">
+      <div class="frame"><video src="塔防遊戲.mp4" poster="塔防遊戲-poster.png" controls muted loop playsinline preload="metadata" data-auto></video></div>
+      <div class="td-links">
+        <div class="item"><div class="qr" data-url="https://groups.google.com/g/towerdefence2dtest"></div><div><p class="copy" data-copy="https://groups.google.com/g/towerdefence2dtest" role="button" tabindex="0" title="點擊複製連結">1. 加入測試群組</p><small>groups.google.com/g/towerdefence2dtest</small></div></div>
+        <div class="item"><div class="qr" data-url="https://play.google.com/apps/testing/com.imaginaryforge.crystalkeepers"></div><div><p class="copy" data-copy="https://play.google.com/apps/testing/com.imaginaryforge.crystalkeepers" role="button" tabindex="0" title="點擊複製連結">2. 下載測試版本</p><small>play.google.com/apps/testing/<br>com.imaginaryforge.crystalkeepers</small></div></div>
+        <div class="item"><div class="qr" data-url="https://forms.gle/E33NsuS7A17M2Hst5"></div><div><p class="copy" data-copy="https://forms.gle/E33NsuS7A17M2Hst5" role="button" tabindex="0" title="點擊複製連結">3. 填寫意見回饋</p><small>forms.gle/E33NsuS7A17M2Hst5</small></div></div>
       </div>
     </div>
   </section>
@@ -820,11 +854,10 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
   <!-- 謝謝 -->
   <section class="slide cover">
     <div>
-      <p class="kick">以上是今天的分享</p>
       <h1>謝謝大家</h1>
       <span class="uline"></span>
-      <p style="font-size:38px">有任何疑問、求職上的問題，<br>之後都歡迎寫信給我。</p>
-      <p class="who"><b>許育誠</b>　UMVR07 ／ 中華網龍 吞食團隊</p>
+      <p style="font-size:38px"><a href="mailto:syuyucheng29@gmail.com">syuyucheng29@gmail.com</a></p>
+      <p class="who"><b>許育誠</b></p>
     </div>
     <div class="badge">
       <svg viewBox="0 0 820 760" aria-hidden="true">

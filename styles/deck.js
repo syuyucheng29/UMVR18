@@ -218,5 +218,22 @@
     copyText(url).then(ok => showToast(ok ? '連結已複製' : '無法自動複製，請手動輸入', url));
   }, true);
 
+  // 標記 data-copy 的元素：點擊（或 Enter／空白鍵）只複製網址，不開新分頁
+  const copyFrom = el => copyText(el.dataset.copy).then(ok => showToast(ok ? '連結已複製' : '無法自動複製，請手動輸入', el.dataset.copy));
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-copy]');
+    if (!el) return;
+    e.preventDefault();
+    e.stopPropagation();
+    copyFrom(el);
+  }, true);
+  document.addEventListener('keydown', e => {
+    const el = e.target.closest && e.target.closest('[data-copy]');
+    if (!el || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    copyFrom(el);
+  }, true);
+
   go((parseInt(location.hash.slice(1)) || 1) - 1);
 }
