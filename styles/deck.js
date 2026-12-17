@@ -183,5 +183,40 @@
     } catch (e) { q.textContent = q.dataset.url; }
   });
 
+  // 外部連結：點擊時複製網址並開新分頁，顯示「連結已複製」
+  const toast = document.createElement('div');
+  toast.className = 'deck-toast';
+  toast.setAttribute('role', 'status');
+  document.body.append(toast);
+  let tt;
+  const showToast = (msg, url) => {
+    toast.innerHTML = '';
+    const b = document.createElement('b'); b.textContent = msg;
+    const u = document.createElement('span'); u.textContent = url;
+    toast.append(b, u);
+    toast.classList.add('show');
+    clearTimeout(tt);
+    tt = setTimeout(() => toast.classList.remove('show'), 3000);
+  };
+  const copyText = async t => {
+    try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.append(ta); ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href]');
+    if (!a || !/^https?:/i.test(a.href) || a.closest('.deck-mini')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const url = a.href;
+    window.open(url, '_blank', 'noopener');
+    copyText(url).then(ok => showToast(ok ? '連結已複製' : '無法自動複製，請手動輸入', url));
+  }, true);
+
   go((parseInt(location.hash.slice(1)) || 1) - 1);
 }

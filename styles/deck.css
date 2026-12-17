@@ -43,4 +43,8 @@ body.mouse .deck-nav{opacity:1}
 .deck-thumb-n{position:absolute;left:10px;bottom:10px;min-width:32px;padding:5px 9px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font:600 14px/1 system-ui,sans-serif;text-align:center}
 .deck-hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:8px 18px;border-radius:99px;font:15px system-ui,sans-serif;transition:opacity .6s;z-index:9;pointer-events:none}
 .deck-hint.hide{opacity:0}
+.deck-toast{position:fixed;left:50%;top:28px;transform:translate(-50%,-20px);background:rgba(0,0,0,.85);color:#fff;padding:12px 22px;border-radius:14px;font:15px system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:4px;opacity:0;transition:opacity .25s,transform .25s;z-index:20;pointer-events:none;max-width:90vw}
+.deck-toast b{font-size:17px}
+.deck-toast span{opacity:.8;word-break:break-all;user-select:all}
+.deck-toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.slide{transition:none}*{animation:none!important}}
