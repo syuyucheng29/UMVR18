@@ -261,33 +261,39 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
     <div class="sign"><span>第 1 道</span><h2>AI 發展的現況</h2></div>
     <div class="cols body" style="grid-template-columns:1.1fr 1fr;align-items:center">
       <div>
-        <p class="kick">上個月的消息</p>
-        <p class="quote" style="font-size:80px">黎曼猜想，<br>被 <em>AI</em> 證明了</p>
+        <p class="kick">2026/11/20</p>
+        <p class="quote" style="font-size:80px">黎曼猜想<br>被 <em>AI</em> 證明了</p>
+        <p class="soft" style="font-size:22px;margin:4px 0 0;font-family:'Times New Roman',serif">（ζ(s) = Σ<sub>n≥1</sub> 1/n<sup>s</sup> 的所有非平凡零點 ρ 皆滿足 Re(ρ) = ½）</p>
         <span class="uline"></span>
         <p class="soft">Anthropic 的數學家用 Claude 內部模型完成證明</p>
       </div>
-      <div class="stat">
-        <div><b>千禧年難題</b><span>好幾代天才數學家都想解的題目</span></div>
-        <div><b>數十年～百年</b><span>這半年 AI 陸續解出好幾題沒人解得出的證明</span></div>
-        <div><b>極度複雜的邏輯</b><span>AI 已經處理得來</span></div>
+      <div class="stat" style="gap:8px">
+        <div style="padding:2px 0 2px 22px"><b style="font-size:30px">1859　黎曼</b><span style="font-size:20px">在論文〈論小於給定數值的質數個數〉中提出猜想</span></div>
+        <div style="padding:2px 0 2px 22px"><b style="font-size:30px">1896　Hadamard, de la Vallée Poussin</b><span style="font-size:20px">證明 Re(s) = 1 上沒有零點，推出質數定理</span></div>
+        <div style="padding:2px 0 2px 22px"><b style="font-size:30px">1900　希爾伯特</b><span style="font-size:20px">列為 23 個數學問題中的第 8 題</span></div>
+        <div style="padding:2px 0 2px 22px"><b style="font-size:30px">1914　Hardy</b><span style="font-size:20px">證明臨界線上有無窮多個零點</span></div>
+        <div style="padding:2px 0 2px 22px"><b style="font-size:30px">1942　Selberg</b><span style="font-size:20px">證明有「正比例」的零點落在臨界線上</span></div>
+        <div style="padding:2px 0 2px 22px"><b style="font-size:30px">1989　Conrey</b><span style="font-size:20px">把比例推進到至少 40%</span></div>
+        <div style="padding:2px 0 2px 22px"><b style="font-size:30px">2000　克雷數學研究所</b><span style="font-size:20px">列為千禧年大獎難題，懸賞一百萬美元</span></div>
+        <div style="padding:2px 0 2px 22px"><b style="font-size:30px;color:var(--pinkt)">2026　AI</b><span style="font-size:20px">Claude 內部模型完成證明</span></div>
       </div>
     </div>
   </section>
 
   <!-- 信任程度 -->
   <section class="slide">
-    <div class="sign"><span>第 1 道</span><h2>所以我們現在多信任 AI？</h2></div>
+    <div class="sign"><span>第 1 道</span><h2>不看 Code 的流派</h2></div>
     <p class="body" style="font-size:40px;font-weight:500">絕大部分的開發都交給它，人工只盯「錯了會出大事」的地方。</p>
     <div class="cols tall" style="grid-template-columns:1fr 1fr;margin-top:60px">
       <div class="card dark">
-        <span class="lab p">仔細看、仔細測</span>
+        <span class="lab p">仔細看</span>
         <h3>儲值相關</h3>
         <p style="margin:0">花心思測試，看它到底改了什麼</p>
       </div>
       <div class="card">
-        <span class="lab g">稍微看看，甚至不看</span>
+        <span class="lab g">不看</span>
         <h3>顯示、遊玩上的問題</h3>
-        <p style="margin:0">不看程式碼就合併，<b class="pk">但還是會實測</b></p>
+        <p style="margin:0"><b class="pk">整合測試沒問題</b>就合併</p>
       </div>
     </div>
   </section>
@@ -297,12 +303,9 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
     <div class="sign"><span>第 1 道</span><h2>AI 發展的現況</h2></div>
     <div class="cols body" style="grid-template-columns:1.6fr 1fr">
       <div class="frame yt" data-id="ElvuVhPBqFM"><img alt="GPT Astra 6.3 生成的遊戲場景"><span class="play">▶</span><a class="ytlink" href="https://www.youtube.com/watch?v=ElvuVhPBqFM" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
-      <div>
-        <h2 style="font-size:56px;color:var(--deep)">GPT Astra 6.3：簡單的提示詞，跑出 3A 場景</h2>
-        <div class="stat" style="margin-top:30px">
-          <div><b>0</b><span>人工建模</span></div>
-          <div><b>約 US$200</b><span>每月額度，也許就做得出來</span></div>
-        </div>
+      <div style="display:flex;flex-direction:column;justify-content:center">
+        <h2 style="font-size:80px;line-height:1.1;color:var(--deep);margin:0">GPT Astra 6.3</h2>
+        <p style="font-size:52px;font-weight:700;line-height:1.35;margin:28px 0 0">簡單的提示詞<br>跑出 3A 場景</p>
       </div>
     </div>
   </section>
@@ -313,12 +316,10 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
     <div class="cols body" style="grid-template-columns:1.6fr 1fr">
       <div class="frame yt" data-id="BTY_kR9WItw"><img alt="SOZOPOP 平台介紹影片"><span class="play">▶</span><a class="ytlink" href="https://www.youtube.com/watch?v=BTY_kR9WItw" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a></div>
       <div>
-        <p style="font-size:36px;font-weight:500;margin-bottom:0">不寫程式、不畫畫，寫好提示詞，等一兩個小時：</p>
-        <ul class="feat" style="margin-top:10px">
-          <li>繪圖、程式</li>
-          <li>可以調數值的測試框架</li>
-          <li>音效、特效</li>
-          <li>連開場動畫都有</li>
+        <ul class="feat" style="margin-top:0">
+          <li>包辦繪圖、音效、特效、程式</li>
+          <li>可調數值的測試框架免耗 token</li>
+          <li>吸睛預告片</li>
         </ul>
         <a class="btn" href="https://sozopop.com/?lang=zh-TW" target="_blank" rel="noopener">sozopop.com ↗</a>
       </div>
@@ -327,25 +328,28 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
 
   <!-- 危機感 -->
   <section class="slide" style="display:flex;flex-direction:column;justify-content:center;padding-top:120px">
-    <p class="kick">看到這些之後</p>
-    <p class="quote">程式設計師這個職位，<br>我還能掛<em>多久</em>？</p>
+    <p class="quote">日常工作情況</p>
     <span class="uline"></span>
-    <p class="soft" style="font-size:38px">可能一兩年內就會被換掉。這是現在 AI 發展到的情況。</p>
+    <p class="soft" style="font-size:38px">去脈絡化的說法：我想和你一樣，就是請 AI 做事 (´,_ゝ`)</p>
   </section>
 
   <!-- ===== 第 2 道 ===== -->
 
   <!-- Unity MCP -->
   <section class="slide">
-    <div class="sign"><span>第 2 道</span><h2>先推薦一個工具：Unity MCP</h2></div>
+    <div class="sign"><span>第 2 道</span><h2>Unity MCP</h2></div>
     <div class="cols body" style="grid-template-columns:1fr 420px;align-items:center">
       <div>
-        <p style="font-size:40px;font-weight:500">裝上之後，Agent 可以直接操作 Unity 編輯器。</p>
+        <p style="font-size:40px;font-weight:500">讓 Agent 操作 Unity</p>
         <ul class="feat">
           <li>幫你建物件</li>
           <li>改場景</li>
           <li>跑測試</li>
         </ul>
+        <div style="border:3px dashed var(--latte);border-radius:20px;padding:18px 26px;margin:6px 0 28px">
+          <span class="lab g" style="margin-bottom:8px">你可以和 Agent 說</span>
+          <p style="font-size:30px;font-weight:500;margin:0">「請使用 Unity MCP 建置 Windows 執行檔版本，直到沒有錯誤為止！」</p>
+        </div>
         <a class="btn" href="https://github.com/CoplayDev/unity-mcp" target="_blank" rel="noopener">github.com/CoplayDev/unity-mcp ↗</a>
       </div>
       <div class="card pk2" style="padding:30px;text-align:center">
@@ -374,22 +378,25 @@ code,.mono{font-family:"Cascadia Code",Consolas,monospace}
 
   <!-- Ctrl+G -->
   <section class="slide">
-    <div class="sign"><span>第 2 道</span><h2>小技巧：長需求用 Ctrl+G 寫</h2></div>
-    <div class="cols body" style="grid-template-columns:1fr 560px">
-      <div>
-        <p style="font-size:36px">在 Claude Code、Codex 的終端機裡打長文很難編輯。</p>
-        <div class="flow" style="margin:30px 0 40px">
-          <div class="st"><b>1</b><p>按 <span class="num">Ctrl+G</span></p></div><div class="ar"></div>
-          <div class="st"><b>2</b><p>在 VS Code 寫好、存檔、關掉</p></div><div class="ar"></div>
-          <div class="st hl"><b>3</b><p>內容回到輸入框，送出</p></div>
-        </div>
-        <p class="soft" style="font-size:28px;margin-bottom:10px">設定：把環境變數 VISUAL 或 EDITOR 設成</p>
-        <p class="mono" style="font-size:44px;font-weight:700;color:var(--mocha);margin:0">code --wait</p>
-        <p class="soft" style="font-size:26px"><span class="mono">--wait</span> 很重要：終端機會等你關掉檔案才繼續。</p>
+    <div class="sign"><span>第 2 道</span><h2>Terminal UI 小技巧：長需求用 Ctrl+G 寫</h2></div>
+    <div class="body">
+      <p style="font-size:36px">在 Claude Code、Codex 的終端機裡打長文很難編輯。</p>
+      <div class="flow" style="margin:30px 0 50px">
+        <div class="st"><b>1</b><p>按 <span class="num">Ctrl+G</span></p></div><div class="ar"></div>
+        <div class="st"><b>2</b><p>在 VS Code 寫好、存檔、關掉</p></div><div class="ar"></div>
+        <div class="st hl"><b>3</b><p>內容回到輸入框，送出</p></div>
       </div>
-      <div>
-        <div class="item"><div class="qr" data-url="https://code.claude.com/docs/en/interactive-mode"></div><div><p>Claude Code 說明</p><small>code.claude.com/docs/en/interactive-mode</small></div></div>
-        <div class="item"><div class="qr" data-url="https://learn.chatgpt.com/docs/cli-customization"></div><div><p>Codex 說明</p><small>learn.chatgpt.com/docs/cli-customization</small></div></div>
+      <div class="cols" style="grid-template-columns:1fr 1.3fr;align-items:stretch">
+        <div class="card">
+          <span class="lab">設定</span>
+          <p class="soft" style="font-size:28px;margin:0 0 10px">把環境變數 VISUAL 或 EDITOR 設成</p>
+          <p class="mono" style="font-size:44px;font-weight:700;color:var(--mocha);margin:0">code --wait</p>
+        </div>
+        <div class="card pk2">
+          <span class="lab p">設定很麻煩嗎？</span>
+          <p style="margin:0 0 14px">可搜尋「Ctrl+G 讓 Claude Code / Codex 使用 VS Code 開啟」查詢該如何設定。</p>
+          <p style="margin:0;font-weight:700">那當然是和 Agent 說：你想要 Ctrl+G 用 VS Code 開啟輸入框！</p>
+        </div>
       </div>
     </div>
   </section>
