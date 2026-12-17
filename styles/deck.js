@@ -34,6 +34,11 @@
   addEventListener('keydown', e => {
     if (e.target.closest('input,textarea,select')) return;
     const k = e.key;
+    if (ovOpen()) {
+      if (k === 'Escape' || k === 'g' || k === 'G') { e.preventDefault(); closeOv(); }
+      return;
+    }
+    if (k === 'g' || k === 'G') { e.preventDefault(); openOv(); return; }
     if ((k === ' ' || k === 'Enter') && e.target.closest('button,a')) return;
     if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); go(cur + 1); }
     else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); go(cur - 1); }
@@ -47,10 +52,57 @@
   // 滑鼠移動時才顯示翻頁按鈕
   const nav = document.createElement('div');
   nav.className = 'deck-nav';
-  nav.innerHTML = '<button aria-label="上一頁">‹</button><button aria-label="下一頁">›</button>';
-  nav.children[0].onclick = () => go(cur - 1);
-  nav.children[1].onclick = () => go(cur + 1);
+  nav.innerHTML = '<button class="deck-all" aria-label="所有投影片">▦ 全部</button><button aria-label="上一頁">‹</button><button aria-label="下一頁">›</button>';
+  nav.children[0].onclick = () => openOv();
+  nav.children[1].onclick = () => go(cur - 1);
+  nav.children[2].onclick = () => go(cur + 1);
   document.body.append(nav);
+
+  // 總覽：一列 3 張縮圖，可捲動，點縮圖跳頁（G 開關、Esc 關閉）
+  const ov = document.createElement('div');
+  ov.className = 'deck-ov';
+  ov.hidden = true;
+  document.body.append(ov);
+  const ovOpen = () => !ov.hidden;
+  const fitThumbs = () => ov.querySelectorAll('.deck-thumb').forEach(t => {
+    t.firstChild.style.transform = `scale(${t.clientWidth / W})`;
+  });
+  const closeOv = () => { ov.hidden = true; ov.replaceChildren(); };
+  const openOv = () => {
+    const head = document.createElement('div');
+    head.className = 'deck-ov-head';
+    head.innerHTML = `<span>所有投影片　<small>${slides.length} 頁</small></span><button aria-label="關閉">✕</button>`;
+    head.querySelector('button').onclick = closeOv;
+    const grid = document.createElement('div');
+    grid.className = 'deck-ov-grid';
+    slides.forEach((sl, i) => {
+      const t = document.createElement('button');
+      t.className = 'deck-thumb' + (i === cur ? ' cur' : '');
+      t.setAttribute('aria-label', `第 ${i + 1} 頁`);
+      const mini = document.createElement('div');
+      mini.className = 'stage deck-mini';
+      mini.inert = true;
+      const c = sl.cloneNode(true);
+      c.classList.add('on');
+      c.classList.remove('past');
+      c.querySelectorAll('iframe').forEach(f => f.remove());
+      c.querySelectorAll('video').forEach(v => { v.removeAttribute('autoplay'); v.preload = 'metadata'; });
+      c.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+      mini.append(c);
+      const n = document.createElement('span');
+      n.className = 'deck-thumb-n';
+      n.textContent = i + 1;
+      t.append(mini, n);
+      t.onclick = () => { closeOv(); go(i); };
+      grid.append(t);
+    });
+    ov.replaceChildren(head, grid);
+    ov.hidden = false;
+    fitThumbs();
+    ov.querySelector('.cur')?.scrollIntoView({ block: 'center' });
+    ov.querySelector('.cur')?.focus({ preventScroll: true });
+  };
+  addEventListener('resize', () => { if (ovOpen()) fitThumbs(); });
   let mt;
   addEventListener('mousemove', () => {
     document.body.classList.add('mouse');
@@ -60,7 +112,7 @@
 
   const hint = document.createElement('div');
   hint.className = 'deck-hint';
-  hint.textContent = '← → 翻頁　·　F 全螢幕';
+  hint.textContent = '← → 翻頁　·　G 總覽　·　F 全螢幕';
   document.body.append(hint);
   setTimeout(() => hint.classList.add('hide'), 3500);
 

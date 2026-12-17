@@ -24,9 +24,23 @@ video{display:block;width:100%;background:#000}
 .tune button{cursor:pointer}
 
 /* 翻頁按鈕與提示 */
-.deck-nav{position:fixed;right:16px;bottom:16px;display:flex;gap:8px;opacity:0;transition:opacity .3s;z-index:9}
+.deck-nav{position:fixed;right:16px;bottom:16px;display:grid;grid-template-columns:44px 44px;gap:8px;opacity:0;transition:opacity .3s;z-index:9}
+.deck-nav .deck-all{grid-column:1/-1;width:auto;height:36px;border-radius:99px;font:600 14px/1 system-ui,sans-serif;letter-spacing:.04em}
 body.mouse .deck-nav{opacity:1}
 .deck-nav button{width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:20px;cursor:pointer}
+/* 總覽 */
+.deck-ov{position:fixed;inset:0;z-index:20;overflow-y:auto;background:var(--letterbox,#111);padding:0 40px 48px;font-family:system-ui,sans-serif}
+.deck-ov[hidden]{display:none}
+.deck-ov-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:20px 0 16px;margin-bottom:8px;background:inherit;color:#fff;font-size:20px;font-weight:600}
+.deck-ov-head small{opacity:.6;font-weight:400;font-size:15px}
+.deck-ov-head button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;cursor:pointer}
+.deck-ov-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.deck-thumb{position:relative;display:block;padding:0;border:0;aspect-ratio:16/9;overflow:hidden;border-radius:8px;cursor:pointer;background:none;outline:3px solid transparent;outline-offset:3px;transition:outline-color .2s,transform .2s}
+.deck-thumb:hover,.deck-thumb:focus-visible{outline-color:rgba(255,255,255,.6);transform:translateY(-2px)}
+.deck-thumb.cur{outline-color:var(--pink,#fc0)}
+.deck-mini.stage{left:0;top:0;transform-origin:0 0;pointer-events:none}
+.deck-mini .slide{transition:none}
+.deck-thumb-n{position:absolute;left:10px;bottom:10px;min-width:32px;padding:5px 9px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font:600 14px/1 system-ui,sans-serif;text-align:center}
 .deck-hint{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;padding:8px 18px;border-radius:99px;font:15px system-ui,sans-serif;transition:opacity .6s;z-index:9;pointer-events:none}
 .deck-hint.hide{opacity:0}
 @media (prefers-reduced-motion:reduce){.slide{transition:none}*{animation:none!important}}
